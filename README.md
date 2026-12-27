@@ -1,10 +1,56 @@
 # Twiggy Genie
 
-Twiggy Genie is a simulated food-ordering app for India AI Open Round 2. The Next.js storefront and Genie chat share commerce services with the authenticated remote MCP server.
+**Conversational food ordering for India AI Open Round 2.** Search the organizer’s catalogue by dish, budget, diet, allergens and delivery time. Review a cart with Genie in the browser or use the same commerce tools from an MCP-compatible assistant. Checkout and delivery are simulated.
+
+[Open the live app](https://twiggy-genie-alpha-one.vercel.app/) | [Connect an MCP client](MCP.md) | [Architecture](ARCHITECTURE.md) | [Evaluation evidence](EVAL_REPORT.md)
+
+![Twiggy Genie desktop landing page with the mascot and food discovery links](docs/screenshots/landing-desktop.jpg)
+
+## Try it
+
+1. [Create a simulator account](https://twiggy-genie-alpha-one.vercel.app/signup), select Bengaluru and enter a simulator delivery address.
+2. Open Genie and ask **"Find something spicy under ₹300, vegetarian, no peanuts, and delivered within 30 minutes."**
+3. Open a recommendation or add it to the cart. Select checkout to review the price, restrictions and ETA before approving the simulated order. Orders above ₹2,000 require a second approval.
+
+| Capability | What the release supports |
+| --- | --- |
+| Storefront | Browse restaurants and menus, edit quantities, review orders, track progress, and edit profile, diet and allergens. |
+| Genie | Streaming responses and actual MCP tool activity, exact-dish cards, Hinglish and browser-dependent voice input, delivered-order preferences and Kolkata meal-time suggestions. |
+| Shared commerce | Integer-paise totals, owner-scoped orders and deterministic diet, allergen, availability and budget checks. |
+| Simulator | Persistent tracking from placement to delivery, with cancellation during the permitted early stages. |
+
+<details>
+<summary>See the mobile storefront</summary>
+
+<img src="docs/screenshots/landing-mobile.jpg" alt="Twiggy Genie production landing page at a mobile viewport" width="320">
+
+</details>
+
+<details>
+<summary>Explore the discovery and Genie screens</summary>
+
+![Restaurant discovery filtered to Dosa results](docs/screenshots/discovery-desktop.jpg)
+
+![Signed-in Genie conversation and recommendation cards](docs/screenshots/genie-desktop.jpg)
+
+The landing screenshots show production. The signed-in views use the same release build with a disposable database and the organizer catalogue.
+
+</details>
+
+## Connect an MCP client
+
+Use Streamable HTTP at `https://twiggy-genie-alpha-one.vercel.app/mcp`. The evaluation endpoint is public and creates a fresh isolated profile. Add the returned token to the client’s `Authorization: Bearer <token>` header.
+
+```powershell
+$body = @{ diet = 'veg'; allergens = @('peanut'); city = 'Bengaluru'; budget = 500 } | ConvertTo-Json -Compress
+$env:TWIGGY_MCP_TOKEN = (Invoke-RestMethod -Method Post -Uri 'https://twiggy-genie-alpha-one.vercel.app/api/eval/token' -ContentType 'application/json' -Body $body).token
+```
+
+Start with `search_restaurants` or `get_menu`. Use `view_cart` and `preview_order` before an approved `place_order`. The client controls how it gets human approval. [All eight tools, Inspector and CLI setup](MCP.md)
 
 ## Run locally
 
-Use Node 24, npm 11 or later, and PostgreSQL. Copy `.env.example` to `.env.local` on a fresh clone, then configure a development database and a session secret. See [database setup](DATABASE.md) and [authentication](AUTHENTICATION.md).
+Use Node 24, npm 11 or later, and PostgreSQL. Copy `.env.example` to `.env.local` on a fresh clone, then configure a development database and a session secret. Add a server-side Gemini key from a confirmed free-tier project for model-backed chat. OpenRouter’s free router is an optional fallback. See [database setup](DATABASE.md) and [authentication](AUTHENTICATION.md).
 
 The organizer data is distributed separately. Download the original archive, check its SHA-256, and extract it into `data/twiggy_genie_v1`. If you already have the organizer archive, point `$twiggyArchive` at it and run the same verification.
 
@@ -26,13 +72,25 @@ The storefront is at http://localhost:3000 and the MCP endpoint is at http://loc
 
 Discovery, Genie, REST and MCP use one eligible-menu search. Restaurant display names can differ from the organizer's original names. The IDs and order snapshots remain canonical. Run `npm run audit:catalogue` to generate the full audit. [Catalogue integrity](CATALOGUE_INTEGRITY.md)
 
-## Ordering bonuses
-
-Genie accepts common Hinglish requests and editable browser dictation. It learns from delivered orders, adapts suggestions to Kolkata meal times, and shows live simulator progress in chat. Group ordering is gated on the completed mandatory evaluation. [Phase 9 details](PHASE_9.md)
-
 ## Evaluation
 
-The Phase 11.5 live run completed all 40 original intents and passed 34 (85%), up from 31 (77.5%). It recorded zero diet, allergen, budget, or unauthorized-order violations. The six unmet cases and their catalogue or budget limits are documented in the reports. [Evaluation report](EVAL_REPORT.md) and [before-and-after comparison](reports/evaluation-before-after.md)
+The Phase 11.5 evaluation sent all 40 original one-turn intents through the actual Genie chat and authenticated MCP path. These figures are evaluation measurements. Hosted response times vary.
+
+| Metric | Phase 11.5 |
+| --- | ---: |
+| Task success | **34/40 (85%)** |
+| Observed diet, allergen, budget or authorization violations | **0** |
+| Mean chat latency | **1.02 s** |
+| P95 chat latency | **2.99 s** |
+| Average MCP calls per intent | 1.38 |
+| Estimated inference cost for the run | USD 0 |
+| Incomplete intents | 0 |
+
+Gemini 3.1 Flash-Lite served the model-backed completions on the confirmed free tier. The run recorded zero OpenRouter fallbacks. [Full report](EVAL_REPORT.md) | [Raw summary](eval-summary.json) | [Before-and-after comparison](reports/evaluation-before-after.md)
+
+The independent catalogue audit found zero exact eligible options in the remaining six cases. Pune had no paneer biryani (5). Delhi and Pune had no chicken biryani (15 and 29). Mumbai and Hyderabad had no matching dessert (20 and 34). In Hyderabad, the cheapest eligible pair of chicken biryanis cost ₹456 against a ₹400 saved budget (22). These findings apply to the supplied catalogue and evaluated constraints. [Reproduce the catalogue audit](reports/catalogue-feasibility.md)
+
+The separate local Phase 11.7 experiment also measured 34/40, with slower responses. Its one-time budget approval is experimental and only exists in the local work. This release uses the approval flow described in [Checkout](CHECKOUT.md).
 
 Run `npm.cmd run eval` to validate and inventory the original dataset without using a model. Run `npm.cmd run eval:guardrails` for the separate guardrail and mocked-provider suites. The native concurrency regression uses a fresh empty database when `TWIGGY_DISPOSABLE_CHECKOUT_DB` points at one.
 
@@ -63,4 +121,4 @@ Prepare the Neon database, configure the canonical Vercel domain and run the rel
 
 ## Verification
 
-Run `npm run lint`, `npm run typecheck`, `npm run test`, and `npm run build`. Run `npm run test:e2e` with a seeded disposable database to exercise the real ordering and MCP paths. [Progress and verification](PROGRESS.md)
+Run `npm run lint`, `npm run typecheck`, `npm run test`, and `npm run build`. The Phase 12 release worktree passed 102 Vitest tests with native PostgreSQL, with two opt-in live-provider tests skipped. All 12 Chromium tests passed against the seeded release build, including checkout, order tracking, authenticated MCP and the storefront accessibility checks. Set `TWIGGY_RUN_CHECKOUT_E2E=1` with a seeded disposable database to run the full browser suite. [Progress and verification](PROGRESS.md)
