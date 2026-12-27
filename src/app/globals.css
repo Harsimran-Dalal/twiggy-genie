@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --background: #fffaf5;
+  --foreground: #201b18;
+  --card: #fff;
+  --card-foreground: #201b18;
+  --popover: #fff;
+  --popover-foreground: #201b18;
+  --primary: #c83a0b;
+  --primary-foreground: #fff;
+  --secondary: #f1ece2;
+  --secondary-foreground: #302920;
+  --muted: #f2ede4;
+  --muted-foreground: #656056;
+  --accent: #fff0e8;
+  --accent-foreground: #843617;
+  --destructive: #9e3023;
+  --border: #eee4db;
+  --input: #aa9b89;
+  --ring: #a74420;
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-serif: "Fraunces Variable", Georgia, serif;
+}
+
+body {
+  font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  min-width: 0;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+::selection {
+  background: #f1c4a9;
+  color: #30231e;
+}
+
+@layer base {
+  :where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+}

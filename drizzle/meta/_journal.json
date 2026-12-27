@@ -1,0 +1,48 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798210145088,
+      "tag": "0000_lumpy_alex_power",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798210772776,
+      "tag": "0001_phase_2_database",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798210796519,
+      "tag": "0002_commerce_invariants",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798212411309,
+      "tag": "0003_web_auth_profiles",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798213247958,
+      "tag": "0004_commerce_cart_restrictions",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798229180972,
+      "tag": "0005_genie_conversations",
+      "breakpoints": true
+    }
+  ]
+}

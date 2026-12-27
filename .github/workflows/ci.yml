@@ -1,0 +1,73 @@
+name: Twiggy Genie CI
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      TWIGGY_RUN_LIVE_AI: "0"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - name: Fetch and verify organizer fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/twiggy-genie-v1.zip"
+          curl -fsSL --proto '=https' --proto-redir '=https' --retry 2 --max-time 45 \
+            'https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797832421911-twiggy_genie_v1.zip' -o "$archive"
+          printf '%s  %s\n' 'c05d33d4d9099778d618b759b38c6c995690047e83b50cb12ba56ad35ce5c68f' "$archive" | sha256sum --check
+          mkdir -p data
+          unzip -q "$archive" 'twiggy_genie_v1/*.json' -d data
+          npm run data:validate
+      - run: npm run lint
+      - run: npm run typecheck
+      - name: Start disposable PostgreSQL
+        shell: bash
+        run: |
+          set -euo pipefail
+          export POSTGRES_PASSWORD="$(node -e 'process.stdout.write(require("node:crypto").randomBytes(24).toString("hex"))')"
+          printf '::add-mask::%s\n' "$POSTGRES_PASSWORD"
+          twiggy_url="postgresql://twiggy_ci:$POSTGRES_PASSWORD@127.0.0.1:5432/twiggy_ci"
+          printf '::add-mask::%s\n' "$twiggy_url"
+          docker run --detach --rm --name twiggy-ci-postgres --publish 127.0.0.1:5432:5432 \
+            --env POSTGRES_USER=twiggy_ci --env POSTGRES_DB=twiggy_ci --env POSTGRES_PASSWORD postgres:17 >/dev/null
+          for attempt in {1..30}; do
+            if docker exec twiggy-ci-postgres pg_isready --host 127.0.0.1 --username twiggy_ci --dbname twiggy_ci --quiet; then
+              printf 'TWIGGY_DISPOSABLE_CHECKOUT_DB=%s\n' "$twiggy_url" >> "$GITHUB_ENV"
+              exit 0
+            fi
+            sleep 1
+          done
+          exit 1
+      - run: npm test
+      - run: npm run build
+      - name: Migrate, seed and verify disposable production build
+        env:
+          TWIGGY_VERIFY_DISPOSABLE: "1"
+        shell: bash
+        run: |
+          set -euo pipefail
+          export SESSION_SECRET="$(node -e "process.stdout.write(require('node:crypto').randomBytes(32).toString('hex'))")"
+          export DATABASE_URL="$TWIGGY_DISPOSABLE_CHECKOUT_DB"
+          export DATABASE_URL_UNPOOLED="$DATABASE_URL"
+          npm run db:migrate
+          npm run db:seed
+          npm run db:seed
+          npm run db:validate
+          npm run verify:deploy -- http://127.0.0.1:4317 --exercise --local-build

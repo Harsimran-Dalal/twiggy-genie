@@ -1,0 +1,183 @@
+{
+  "iterations": 20,
+  "scope": "Warm local read probes. Cart legacy is the prior empty-cart statement sequence. Auth probe is an index miss using a synthetic digest. Timings do not include app middleware or remote handshake.",
+  "metrics": [
+    {
+      "name": "city_catalogue",
+      "sqlStatements": 1,
+      "medianMs": 1.7778999999999883,
+      "p95Ms": 2.9799999999999613,
+      "plans": [
+        {
+          "planningMs": 0.111,
+          "executionMs": 0.466,
+          "nodes": [
+            {
+              "node": "Sort",
+              "rows": 500
+            },
+            {
+              "node": "Hash Join",
+              "rows": 500
+            },
+            {
+              "node": "Seq Scan",
+              "rows": 3000
+            },
+            {
+              "node": "Hash",
+              "rows": 20
+            },
+            {
+              "node": "Seq Scan",
+              "rows": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "sqlStatements": 1,
+      "medianMs": 0.2832000000000221,
+      "p95Ms": 0.4127000000000294,
+      "plans": [
+        {
+          "planningMs": 0.064,
+          "executionMs": 0.042,
+          "nodes": [
+            {
+              "node": "Sort",
+              "rows": 25
+            },
+            {
+              "node": "Nested Loop",
+              "rows": 25
+            },
+            {
+              "node": "Seq Scan",
+              "rows": 1
+            },
+            {
+              "node": "Index Scan",
+              "index": "dishes_restaurant_idx",
+              "rows": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "auth_index_probe",
+      "sqlStatements": 1,
+      "medianMs": 0.09839999999996962,
+      "p95Ms": 0.4282999999999788,
+      "plans": [
+        {
+          "planningMs": 0.02,
+          "executionMs": 0.006,
+          "nodes": [
+            {
+              "node": "Index Scan",
+              "index": "sessions_token_digest_unique",
+              "rows": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "empty_cart_legacy",
+      "sqlStatements": 4,
+      "medianMs": 0.7467000000000326,
+      "p95Ms": 2.6820000000000164,
+      "plans": [
+        {
+          "planningMs": 0.019,
+          "executionMs": 0.01,
+          "nodes": [
+            {
+              "node": "Index Scan",
+              "index": "user_profiles_pkey",
+              "rows": 1
+            }
+          ]
+        },
+        {
+          "planningMs": 0.026,
+          "executionMs": 0.006,
+          "nodes": [
+            {
+              "node": "Index Scan",
+              "index": "carts_user_id_unique",
+              "rows": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cart_join",
+      "sqlStatements": 1,
+      "medianMs": 0.7275000000000205,
+      "p95Ms": 0.9676000000000045,
+      "plans": [
+        {
+          "planningMs": 0.318,
+          "executionMs": 0.079,
+          "nodes": [
+            {
+              "node": "Sort",
+              "rows": 1
+            },
+            {
+              "node": "Nested Loop",
+              "rows": 1
+            },
+            {
+              "node": "Nested Loop",
+              "rows": 1
+            },
+            {
+              "node": "Nested Loop",
+              "rows": 1
+            },
+            {
+              "node": "Nested Loop",
+              "rows": 1
+            },
+            {
+              "node": "Index Scan",
+              "index": "user_profiles_pkey",
+              "rows": 1
+            },
+            {
+              "node": "Index Scan",
+              "index": "carts_user_id_unique",
+              "rows": 0
+            },
+            {
+              "node": "Bitmap Heap Scan",
+              "rows": 0
+            },
+            {
+              "node": "Bitmap Index Scan",
+              "index": "cart_items_cart_id_dish_id_pk",
+              "rows": 0
+            },
+            {
+              "node": "Index Scan",
+              "index": "dishes_pkey",
+              "rows": 0
+            },
+            {
+              "node": "Index Scan",
+              "index": "restaurants_pkey",
+              "rows": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1114 @@
+{
+  "environment": {
+    "mode": "production",
+    "node": "v24.12.0",
+    "origin": "http://127.0.0.1:4328",
+    "viewport": "1440x900",
+    "repeats": 3,
+    "region": "loopback only"
+  },
+  "results": [
+    {
+      "route": "landing",
+      "cache": "first visit",
+      "sample": 1,
+      "metrics": {
+        "usefulMs": 1034,
+        "visualMs": null,
+        "serverWaitMs": 81,
+        "apiCalls": 0,
+        "scriptBytes": 395781,
+        "imageBytes": 410368,
+        "longTasks": 2,
+        "longTaskMs": 298,
+        "cls": 0.0005067444768625685,
+        "lcpMs": 516
+      }
+    },
+    {
+      "route": "/ → /genie",
+      "cache": "uncached router",
+      "sample": 1,
+      "metrics": {
+        "usefulMs": 537,
+        "visualMs": 41,
+        "serverWaitMs": 14,
+        "apiCalls": 1,
+        "scriptBytes": 30954,
+        "imageBytes": 87758,
+        "longTasks": 1,
+        "longTaskMs": 130,
+        "cls": 0,
+        "lcpMs": 376
+      }
+    },
+    {
+      "route": "/ → /genie",
+      "cache": "warm history",
+      "sample": 1,
+      "metrics": {
+        "usefulMs": 338,
+        "visualMs": 10,
+        "serverWaitMs": 4,
+        "apiCalls": 1,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 376
+      }
+    },
+    {
+      "route": "/genie → /discover",
+      "cache": "uncached router",
+      "sample": 1,
+      "metrics": {
+        "usefulMs": 371,
+        "visualMs": 49,
+        "serverWaitMs": 8,
+        "apiCalls": 1,
+        "scriptBytes": 2424,
+        "imageBytes": 131020,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 176
+      }
+    },
+    {
+      "route": "/genie → /discover",
+      "cache": "warm history",
+      "sample": 1,
+      "metrics": {
+        "usefulMs": 319,
+        "visualMs": 19,
+        "serverWaitMs": 3,
+        "apiCalls": 1,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 176
+      }
+    },
+    {
+      "route": "/discover → /restaurants/R001",
+      "cache": "uncached router",
+      "sample": 1,
+      "metrics": {
+        "usefulMs": 349,
+        "visualMs": 23,
+        "serverWaitMs": 9,
+        "apiCalls": 1,
+        "scriptBytes": 0,
+        "imageBytes": 100112,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 356
+      }
+    },
+    {
+      "route": "/discover → /restaurants/R001",
+      "cache": "warm history",
+      "sample": 1,
+      "metrics": {
+        "usefulMs": 329,
+        "visualMs": 6,
+        "serverWaitMs": 3,
+        "apiCalls": 1,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 732
+      }
+    },
+    {
+      "route": "/restaurants/R001 → /cart",
+      "cache": "uncached router",
+      "sample": 1,
+      "metrics": {
+        "usefulMs": 324,
+        "visualMs": 13,
+        "serverWaitMs": 6,
+        "apiCalls": 0,
+        "scriptBytes": 7836,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 344
+      }
+    },
+    {
+      "route": "/restaurants/R001 → /cart",
+      "cache": "warm history",
+      "sample": 1,
+      "metrics": {
+        "usefulMs": 317,
+        "visualMs": 3,
+        "serverWaitMs": 3,
+        "apiCalls": 0,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 344
+      }
+    },
+    {
+      "route": "/cart → /genie",
+      "cache": "uncached router",
+      "sample": 1,
+      "metrics": {
+        "usefulMs": 348,
+        "visualMs": 9,
+        "serverWaitMs": 7,
+        "apiCalls": 0,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 32
+      }
+    },
+    {
+      "route": "/cart → /genie",
+      "cache": "warm history",
+      "sample": 1,
+      "metrics": {
+        "usefulMs": 338,
+        "visualMs": 19,
+        "serverWaitMs": 4,
+        "apiCalls": 1,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 748
+      }
+    },
+    {
+      "route": "/genie → /orders",
+      "cache": "uncached router",
+      "sample": 1,
+      "metrics": {
+        "usefulMs": 336,
+        "visualMs": 32,
+        "serverWaitMs": 6,
+        "apiCalls": 0,
+        "scriptBytes": 515,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 168
+      }
+    },
+    {
+      "route": "/genie → /orders",
+      "cache": "warm history",
+      "sample": 1,
+      "metrics": {
+        "usefulMs": 313,
+        "visualMs": 9,
+        "serverWaitMs": 3,
+        "apiCalls": 1,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 168
+      }
+    },
+    {
+      "route": "/orders → /preferences",
+      "cache": "uncached router",
+      "sample": 1,
+      "metrics": {
+        "usefulMs": 325,
+        "visualMs": 26,
+        "serverWaitMs": 6,
+        "apiCalls": 0,
+        "scriptBytes": 3602,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 32
+      }
+    },
+    {
+      "route": "/orders → /preferences",
+      "cache": "warm history",
+      "sample": 1,
+      "metrics": {
+        "usefulMs": 316,
+        "visualMs": 2,
+        "serverWaitMs": 3,
+        "apiCalls": 0,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 32
+      }
+    },
+    {
+      "route": "/preferences → /profile",
+      "cache": "uncached router",
+      "sample": 1,
+      "metrics": {
+        "usefulMs": 28,
+        "visualMs": null,
+        "serverWaitMs": 10,
+        "apiCalls": 0,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 32
+      }
+    },
+    {
+      "route": "/preferences → /profile",
+      "cache": "warm history",
+      "sample": 1,
+      "metrics": {
+        "usefulMs": 319,
+        "visualMs": 8,
+        "serverWaitMs": 4,
+        "apiCalls": 0,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 32
+      }
+    },
+    {
+      "route": "/profile → /discover",
+      "cache": "uncached router",
+      "sample": 1,
+      "metrics": {
+        "usefulMs": 826,
+        "visualMs": 19,
+        "serverWaitMs": 7,
+        "apiCalls": 1,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 412
+      }
+    },
+    {
+      "route": "browser back",
+      "cache": "warm history",
+      "sample": 1,
+      "metrics": {
+        "usefulMs": 10,
+        "visualMs": 19,
+        "serverWaitMs": 7,
+        "apiCalls": 2,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 412
+      }
+    },
+    {
+      "route": "browser forward",
+      "cache": "warm history",
+      "sample": 1,
+      "metrics": {
+        "usefulMs": 24,
+        "visualMs": 19,
+        "serverWaitMs": 7,
+        "apiCalls": 3,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 412
+      }
+    },
+    {
+      "route": "/profile → /discover",
+      "cache": "warm history",
+      "sample": 1,
+      "metrics": {
+        "usefulMs": 316,
+        "visualMs": 12,
+        "serverWaitMs": 3,
+        "apiCalls": 1,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 412
+      }
+    },
+    {
+      "route": "search dosa",
+      "cache": "uncached router",
+      "sample": 1,
+      "metrics": {
+        "usefulMs": 69,
+        "visualMs": null,
+        "serverWaitMs": 3,
+        "apiCalls": 0,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 348
+      }
+    },
+    {
+      "route": "/ → /genie",
+      "cache": "uncached router",
+      "sample": 2,
+      "metrics": {
+        "usefulMs": 473,
+        "visualMs": 21,
+        "serverWaitMs": 7,
+        "apiCalls": 1,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 352
+      }
+    },
+    {
+      "route": "/ → /genie",
+      "cache": "warm history",
+      "sample": 2,
+      "metrics": {
+        "usefulMs": 326,
+        "visualMs": 5,
+        "serverWaitMs": 3,
+        "apiCalls": 0,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 352
+      }
+    },
+    {
+      "route": "/genie → /discover",
+      "cache": "uncached router",
+      "sample": 2,
+      "metrics": {
+        "usefulMs": 327,
+        "visualMs": 23,
+        "serverWaitMs": 3,
+        "apiCalls": 1,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 356
+      }
+    },
+    {
+      "route": "/genie → /discover",
+      "cache": "warm history",
+      "sample": 2,
+      "metrics": {
+        "usefulMs": 326,
+        "visualMs": 18,
+        "serverWaitMs": 3,
+        "apiCalls": 1,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 356
+      }
+    },
+    {
+      "route": "/discover → /restaurants/R001",
+      "cache": "uncached router",
+      "sample": 2,
+      "metrics": {
+        "usefulMs": 350,
+        "visualMs": 27,
+        "serverWaitMs": 6,
+        "apiCalls": 1,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 344
+      }
+    },
+    {
+      "route": "/discover → /restaurants/R001",
+      "cache": "warm history",
+      "sample": 2,
+      "metrics": {
+        "usefulMs": 325,
+        "visualMs": 9,
+        "serverWaitMs": 3,
+        "apiCalls": 1,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 720
+      }
+    },
+    {
+      "route": "/restaurants/R001 → /cart",
+      "cache": "uncached router",
+      "sample": 2,
+      "metrics": {
+        "usefulMs": 320,
+        "visualMs": 17,
+        "serverWaitMs": 5,
+        "apiCalls": 0,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 356
+      }
+    },
+    {
+      "route": "/restaurants/R001 → /cart",
+      "cache": "warm history",
+      "sample": 2,
+      "metrics": {
+        "usefulMs": 313,
+        "visualMs": 3,
+        "serverWaitMs": 3,
+        "apiCalls": 2,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 356
+      }
+    },
+    {
+      "route": "/cart → /genie",
+      "cache": "uncached router",
+      "sample": 2,
+      "metrics": {
+        "usefulMs": 817,
+        "visualMs": 13,
+        "serverWaitMs": 6,
+        "apiCalls": 1,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 1,
+        "longTaskMs": 123,
+        "cls": 0,
+        "lcpMs": 404
+      }
+    },
+    {
+      "route": "/cart → /genie",
+      "cache": "warm history",
+      "sample": 2,
+      "metrics": {
+        "usefulMs": 458,
+        "visualMs": 16,
+        "serverWaitMs": 2,
+        "apiCalls": 1,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 404
+      }
+    },
+    {
+      "route": "/genie → /orders",
+      "cache": "uncached router",
+      "sample": 2,
+      "metrics": {
+        "usefulMs": 360,
+        "visualMs": 31,
+        "serverWaitMs": 3,
+        "apiCalls": 1,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 64
+      }
+    },
+    {
+      "route": "/genie → /orders",
+      "cache": "warm history",
+      "sample": 2,
+      "metrics": {
+        "usefulMs": 325,
+        "visualMs": 8,
+        "serverWaitMs": 3,
+        "apiCalls": 1,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 64
+      }
+    },
+    {
+      "route": "/orders → /preferences",
+      "cache": "uncached router",
+      "sample": 2,
+      "metrics": {
+        "usefulMs": 317,
+        "visualMs": 12,
+        "serverWaitMs": 4,
+        "apiCalls": 0,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 28
+      }
+    },
+    {
+      "route": "/orders → /preferences",
+      "cache": "warm history",
+      "sample": 2,
+      "metrics": {
+        "usefulMs": 316,
+        "visualMs": 10,
+        "serverWaitMs": 2,
+        "apiCalls": 0,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 28
+      }
+    },
+    {
+      "route": "/preferences → /profile",
+      "cache": "uncached router",
+      "sample": 2,
+      "metrics": {
+        "usefulMs": 321,
+        "visualMs": 20,
+        "serverWaitMs": 5,
+        "apiCalls": 1,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 28
+      }
+    },
+    {
+      "route": "/preferences → /profile",
+      "cache": "warm history",
+      "sample": 2,
+      "metrics": {
+        "usefulMs": 310,
+        "visualMs": 2,
+        "serverWaitMs": 3,
+        "apiCalls": 0,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 28
+      }
+    },
+    {
+      "route": "/profile → /discover",
+      "cache": "uncached router",
+      "sample": 2,
+      "metrics": {
+        "usefulMs": 815,
+        "visualMs": 17,
+        "serverWaitMs": 9,
+        "apiCalls": 1,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 416
+      }
+    },
+    {
+      "route": "browser back",
+      "cache": "warm history",
+      "sample": 2,
+      "metrics": {
+        "usefulMs": 12,
+        "visualMs": 17,
+        "serverWaitMs": 9,
+        "apiCalls": 2,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 416
+      }
+    },
+    {
+      "route": "browser forward",
+      "cache": "warm history",
+      "sample": 2,
+      "metrics": {
+        "usefulMs": 23,
+        "visualMs": 17,
+        "serverWaitMs": 9,
+        "apiCalls": 3,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 416
+      }
+    },
+    {
+      "route": "/profile → /discover",
+      "cache": "warm history",
+      "sample": 2,
+      "metrics": {
+        "usefulMs": 313,
+        "visualMs": 2,
+        "serverWaitMs": 3,
+        "apiCalls": 0,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 416
+      }
+    },
+    {
+      "route": "search dosa",
+      "cache": "uncached router",
+      "sample": 2,
+      "metrics": {
+        "usefulMs": 73,
+        "visualMs": null,
+        "serverWaitMs": 3,
+        "apiCalls": 0,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 340
+      }
+    },
+    {
+      "route": "/ → /genie",
+      "cache": "uncached router",
+      "sample": 3,
+      "metrics": {
+        "usefulMs": 440,
+        "visualMs": 111,
+        "serverWaitMs": 6,
+        "apiCalls": 1,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 1,
+        "longTaskMs": 56,
+        "cls": 0,
+        "lcpMs": 352
+      }
+    },
+    {
+      "route": "/ → /genie",
+      "cache": "warm history",
+      "sample": 3,
+      "metrics": {
+        "usefulMs": 318,
+        "visualMs": 3,
+        "serverWaitMs": 4,
+        "apiCalls": 1,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 352
+      }
+    },
+    {
+      "route": "/genie → /discover",
+      "cache": "uncached router",
+      "sample": 3,
+      "metrics": {
+        "usefulMs": 327,
+        "visualMs": 18,
+        "serverWaitMs": 5,
+        "apiCalls": 1,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 68
+      }
+    },
+    {
+      "route": "/genie → /discover",
+      "cache": "warm history",
+      "sample": 3,
+      "metrics": {
+        "usefulMs": 324,
+        "visualMs": 7,
+        "serverWaitMs": 7,
+        "apiCalls": 1,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 68
+      }
+    },
+    {
+      "route": "/discover → /restaurants/R001",
+      "cache": "uncached router",
+      "sample": 3,
+      "metrics": {
+        "usefulMs": 348,
+        "visualMs": 25,
+        "serverWaitMs": 7,
+        "apiCalls": 1,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 104
+      }
+    },
+    {
+      "route": "/discover → /restaurants/R001",
+      "cache": "warm history",
+      "sample": 3,
+      "metrics": {
+        "usefulMs": 337,
+        "visualMs": 18,
+        "serverWaitMs": 4,
+        "apiCalls": 0,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 496
+      }
+    },
+    {
+      "route": "/restaurants/R001 → /cart",
+      "cache": "uncached router",
+      "sample": 3,
+      "metrics": {
+        "usefulMs": 334,
+        "visualMs": 31,
+        "serverWaitMs": 5,
+        "apiCalls": 0,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 68
+      }
+    },
+    {
+      "route": "/restaurants/R001 → /cart",
+      "cache": "warm history",
+      "sample": 3,
+      "metrics": {
+        "usefulMs": 319,
+        "visualMs": 9,
+        "serverWaitMs": 3,
+        "apiCalls": 2,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 68
+      }
+    },
+    {
+      "route": "/cart → /genie",
+      "cache": "uncached router",
+      "sample": 3,
+      "metrics": {
+        "usefulMs": 73,
+        "visualMs": 66,
+        "serverWaitMs": 13,
+        "apiCalls": 0,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 48
+      }
+    },
+    {
+      "route": "/cart → /genie",
+      "cache": "warm history",
+      "sample": 3,
+      "metrics": {
+        "usefulMs": 490,
+        "visualMs": 7,
+        "serverWaitMs": 4,
+        "apiCalls": 1,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 1,
+        "longTaskMs": 135,
+        "cls": 0,
+        "lcpMs": 48
+      }
+    },
+    {
+      "route": "/genie → /orders",
+      "cache": "uncached router",
+      "sample": 3,
+      "metrics": {
+        "usefulMs": 475,
+        "visualMs": 167,
+        "serverWaitMs": 4,
+        "apiCalls": 1,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 1,
+        "longTaskMs": 133,
+        "cls": 0,
+        "lcpMs": 364
+      }
+    },
+    {
+      "route": "/genie → /orders",
+      "cache": "warm history",
+      "sample": 3,
+      "metrics": {
+        "usefulMs": 327,
+        "visualMs": 19,
+        "serverWaitMs": 3,
+        "apiCalls": 1,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 364
+      }
+    },
+    {
+      "route": "/orders → /preferences",
+      "cache": "uncached router",
+      "sample": 3,
+      "metrics": {
+        "usefulMs": 23,
+        "visualMs": 19,
+        "serverWaitMs": 5,
+        "apiCalls": 0,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 32
+      }
+    },
+    {
+      "route": "/orders → /preferences",
+      "cache": "warm history",
+      "sample": 3,
+      "metrics": {
+        "usefulMs": 310,
+        "visualMs": 13,
+        "serverWaitMs": 2,
+        "apiCalls": 0,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 32
+      }
+    },
+    {
+      "route": "/preferences → /profile",
+      "cache": "uncached router",
+      "sample": 3,
+      "metrics": {
+        "usefulMs": 312,
+        "visualMs": 8,
+        "serverWaitMs": 2,
+        "apiCalls": 0,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 28
+      }
+    },
+    {
+      "route": "/preferences → /profile",
+      "cache": "warm history",
+      "sample": 3,
+      "metrics": {
+        "usefulMs": 309,
+        "visualMs": 14,
+        "serverWaitMs": 3,
+        "apiCalls": 0,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 28
+      }
+    },
+    {
+      "route": "/profile → /discover",
+      "cache": "uncached router",
+      "sample": 3,
+      "metrics": {
+        "usefulMs": 827,
+        "visualMs": 24,
+        "serverWaitMs": 5,
+        "apiCalls": 1,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 404
+      }
+    },
+    {
+      "route": "browser back",
+      "cache": "warm history",
+      "sample": 3,
+      "metrics": {
+        "usefulMs": 12,
+        "visualMs": 24,
+        "serverWaitMs": 5,
+        "apiCalls": 2,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 404
+      }
+    },
+    {
+      "route": "browser forward",
+      "cache": "warm history",
+      "sample": 3,
+      "metrics": {
+        "usefulMs": 26,
+        "visualMs": 24,
+        "serverWaitMs": 5,
+        "apiCalls": 3,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 404
+      }
+    },
+    {
+      "route": "/profile → /discover",
+      "cache": "warm history",
+      "sample": 3,
+      "metrics": {
+        "usefulMs": 319,
+        "visualMs": 12,
+        "serverWaitMs": 2,
+        "apiCalls": 1,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 404
+      }
+    },
+    {
+      "route": "search dosa",
+      "cache": "uncached router",
+      "sample": 3,
+      "metrics": {
+        "usefulMs": 73,
+        "visualMs": null,
+        "serverWaitMs": 3,
+        "apiCalls": 0,
+        "scriptBytes": 0,
+        "imageBytes": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "cls": 0,
+        "lcpMs": 348
+      }
+    }
+  ],
+  "deterministicMcpChat": {
+    "usefulMs": 947,
+    "visualMs": null,
+    "serverWaitMs": 3,
+    "apiCalls": 2,
+    "scriptBytes": 0,
+    "imageBytes": 2530,
+    "longTasks": 2,
+    "longTaskMs": 273,
+    "cls": 0,
+    "lcpMs": 352,
+    "toolTrace": "Matching restaurants checked search_restaurants 39 ms Done"
+  },
+  "method": "First hard load plus router-cold and history-warm link transitions. Document GET establishes each origin. A scripted native anchor click avoids intentional hover warming. Useful means the expected heading or search result is visible. Visual means the first requestAnimationFrame observing a route, pending indicator, or heading change. API and transfer totals stop at useful content. LCP applies to document navigation only. Browser back/forward use host elapsed time for usefulMs; other columns are not reliable for history hops."
+}

@@ -1,0 +1,12 @@
+.next/
+.vercel/
+coverage/
+data/
+drizzle/meta/
+package-lock.json
+playwright-report/
+test-results/
+evals/results/
+eval-results.json
+eval-summary.json
+next-env.d.ts
