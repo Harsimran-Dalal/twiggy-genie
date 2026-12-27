@@ -121,4 +121,4 @@ Prepare the Neon database, configure the canonical Vercel domain and run the rel
 
 ## Verification
 
-Run `npm run lint`, `npm run typecheck`, `npm run test`, and `npm run build`. The Phase 12 release worktree passed 102 Vitest tests with native PostgreSQL, with two opt-in live-provider tests skipped. All 12 Chromium tests passed against the seeded release build, including checkout, order tracking, authenticated MCP and the storefront accessibility checks. Set `TWIGGY_RUN_CHECKOUT_E2E=1` with a seeded disposable database to run the full browser suite. [Progress and verification](PROGRESS.md)
+Run `npm run lint`, `npm run typecheck`, `npm run test`, and `npm run build`. The Phase 12 release worktree passed 102 Vitest tests with native PostgreSQL, with two opt-in live-provider tests skipped. All 12 Chromium tests passed against the seeded release build, including checkout, order tracking, authenticated MCP and the storefront accessibility checks. Set `TWIGGY_RUN_CHECKOUT_E2E=1` with a seeded disposable database to run the full browser suite. [Release CI](https://github.com/Harsimran-Dalal/twiggy-genie/actions/runs/52105128416)

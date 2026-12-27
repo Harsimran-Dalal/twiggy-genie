@@ -57,3 +57,11 @@ $env:TWIGGY_RUN_LIVE_AI = '1'
 npm.cmd test -- tests/integration/genie-provider-live.test.ts
 Remove-Item Env:TWIGGY_RUN_LIVE_AI
 ```
+
+## Recommendations, voice and preferences
+
+Recommendation cards keep the exact dish ID in their structured actions. Details show the existing catalogue facts. Comparisons use a fresh eligible search with the selected dish as a reference. Reopening a conversation resolves saved dish IDs against the current eligible catalogue.
+
+Genie recognizes common Hinglish budget, quantity, allergy and checkout requests. An onion or garlic exclusion requires clarification because the catalogue lacks enough ingredient detail to verify it. Jain classification remains separate. The browser microphone fills an editable draft. Dictation does not approve checkout, and reading replies aloud is opt-in.
+
+Delivered orders inform preferred dishes, cuisines, spend and spice. The current profile and safety rules still govern recommendations and checkout. Suggestions use Asia/Kolkata meal times. Chat uses the authenticated order stream with polling fallback. Group ordering remains deferred.

@@ -1,6 +1,6 @@
 # Twiggy Genie requirements
 
-This baseline uses the owner brief, [Twiggy-Vercel-Playbook.md](Twiggy-Vercel-Playbook.md) and the supplied v1 dataset README. The playbook references additional G1–G3 rubric items and submission timing. Confirm exact wording and current submission details against the organizer brief before release.
+This baseline uses the owner brief, the original implementation playbook and the supplied v1 dataset README. The playbook references additional G1–G3 rubric items and submission timing. Confirm exact wording and current submission details against the organizer brief before release.
 
 ## Competition milestones
 

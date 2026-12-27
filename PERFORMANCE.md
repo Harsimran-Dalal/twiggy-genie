@@ -55,7 +55,7 @@ The configured PostgreSQL hostname indicates a Neon pooler in AWS US East 1. No 
 
 Formatting, lint, strict type checking and the production build passed. Vitest passed 73 tests with two opt-in real-provider checks skipped. Chromium passed all 12 tests on disposable PostgreSQL, covering authentication, accessibility, authoritative catalogue results, exact recommendations, cart, two approvals, order tracking and mobile checkout. The real official-SDK MCP smoke checked all eight tools, cross-user isolation, replay rejection, dietary and allergen restrictions. The provider integrations remain configured and were not exercised with live credentials in this pass.
 
-Playwright MCP confirmed the persistent collapsed sidebar, debounced dosa search, loaded food photos, active desktop WebGL and zero horizontal overflow in the 390 px chat viewport. The desktop WebGL spot check recorded 24 rendered frames per second in local Chromium, stopped drawing offscreen, resumed onscreen and switched to static artwork under reduced motion. Screenshots are available locally for [desktop Discover](.playwright-mcp/perf-after-discover.jpg) and [mobile Genie](.playwright-mcp/perf-after-mobile.jpg).
+Playwright MCP confirmed the persistent collapsed sidebar, debounced dosa search, loaded food photos, active desktop WebGL and zero horizontal overflow in the 390 px chat viewport. The desktop WebGL spot check recorded 24 rendered frames per second in local Chromium, stopped drawing offscreen, resumed onscreen and switched to static artwork under reduced motion.
 
 The verified commerce flows are ready for Phase 10 evaluation work. The local warm latency target remains open. Deployment, real-provider first-token measurements and the official M6 run remain pending.
 

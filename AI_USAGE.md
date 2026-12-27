@@ -2,6 +2,10 @@
 
 Record actual assistance and human decisions separately. Add dates, commands, outcomes and a revision identifier only when observed. Mark proposed changes, unreviewed decisions and unrun checks explicitly. Keep credentials, private traces and eval tokens out of this log.
 
+## Phase 12 | Documentation cleanup
+
+The owner requested a shorter public repository. The assistant identified redundant planning and phase notes, moved current recommendation and preference behavior into the Genie guide, and updated references. The previous documents remain available in Git history. The public cleanup was prepared in the release worktree with the local Phase 11.7 files preserved.
+
 ## Phase 11.5 | Agent accuracy
 
 ### Human instructions
@@ -233,7 +237,7 @@ The assistant found and repaired contrast during animation, accessible link name
 
 - The assistant inventoried the starter files, read the repository instructions, playbook, ignore rules and dataset checker, and inspected the archive and its README. It used a per-command Git safe-directory setting to inspect this workspace after Git reported that the sandbox user and repository owner differ.
 - The assistant matched the ZIP SHA-256 against the playbook and ran the existing checker against a temporary extraction. That check passed. It did not exercise application code or run a live evaluation.
-- The assistant updated [AGENTS.md](AGENTS.md) and drafted [PROJECT_PLAN.md](PROJECT_PLAN.md), [REQUIREMENTS.md](REQUIREMENTS.md), [PROGRESS.md](PROGRESS.md) and this log. It proposed the phase gates, prioritized the streaming ordering journey and used the dataset README's 25-case minimum with the playbook's target of all 40.
+- The assistant updated [AGENTS.md](AGENTS.md) and drafted `PROJECT_PLAN.md`, [REQUIREMENTS.md](REQUIREMENTS.md), `PROGRESS.md` and this log. It proposed the phase gates, prioritized the streaming ordering journey and used the dataset README's 25-case minimum with the playbook's target of all 40.
 - Node 24.12.0, npm 11.19.1 and Git 2.45.2.windows.1 were observed. No application, hosting, billing, Git publication or database work occurred in this phase.
 
 ### Review status
