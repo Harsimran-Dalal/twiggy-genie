@@ -780,6 +780,25 @@ test("uses two-portion prices and explains an over-budget group quote without pr
   ).toBe(false);
 });
 
+test("a typed request for something cheaper compares against the cart dish through MCP", async () => {
+  const session = await actor();
+  await events(session, "Add D0001");
+  const replies = await events(session, "Show me something cheaper.");
+  const cards = replies.flatMap((event) =>
+    event.type === "recommendations" ? event.dishes : [],
+  );
+  expect(cards.length).toBeGreaterThan(0);
+  expect(
+    cards.every((card) => card.price < 343 && card.dish_id !== "D0001"),
+  ).toBe(true);
+  expect(replies.find((event) => event.type === "done")?.attempts).toEqual([]);
+  expect(
+    replies.some(
+      (event) => event.type === "cart_update" || event.type === "order_status",
+    ),
+  ).toBe(false);
+});
+
 test("a mixed yes and quantity edit does not grant checkout approval", async () => {
   const session = await actor();
   await events(session, "Add D0001");

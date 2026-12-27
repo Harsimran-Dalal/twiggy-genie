@@ -1072,7 +1072,7 @@ export async function runGenieTurn(options: TurnOptions) {
       });
     }
     if (
-      /^(?:(?:show|find)(?: me)? cheaper (?:options|alternatives)|(?:i changed my mind,? )?make it cheaper)[.!?]?$/.test(
+      /^(?:(?:show|find)(?: me)? (?:cheaper (?:options|alternatives)|something cheaper)|(?:i changed my mind,? )?make it cheaper)[.!?]?$/.test(
         text,
       )
     ) {
