@@ -6,7 +6,7 @@ I set the competition scope, chose the technology stack and free-tier providers,
 
 ## AI assistance
 
-I used an AI assistant to help design and implement application features, write tests and documentation, and investigate failures. Three examples show what changed and how we verified it.
+I used an AI assistant to help design application features, write tests and documentation, and investigate failures. Three examples show what changed and how we verified it.
 
 | Issue | Fix and evidence |
 | --- | --- |
