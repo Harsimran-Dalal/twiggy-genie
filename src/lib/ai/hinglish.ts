@@ -37,6 +37,36 @@ export function normalizeHinglish(message: string) {
   if (edit && (Object.hasOwn(quantities, edit[1]) || /^\d+$/.test(edit[1])))
     return "make it " + (quantities[edit[1]] ?? edit[1]);
   return value
+    .replace(/^no[, ]+cancel (?:it|that)[.!]?$/, "cancel it")
+    .replace(
+      /\b(?:anda|ande)\s+(?:bilkul\s+)?(?:nahi|nahin|mat)(?:\s+chahiye)?\b/g,
+      "no egg",
+    )
+    .replace(/\bdoes(?:n't| not) contain\b/g, "without")
+    .replace(
+      /\b(?:within|in) (?:half an hour|half a hour)\b/g,
+      "within 30 minutes",
+    )
+    .replace(/\bsomething hot and (vegetarian|veg)\b/g, "spicy $1 food")
+    .replace(
+      /\b(under|below|less than|up to|at most) (one|two|three|four|five|six|seven|eight|nine) hundred\b/g,
+      (_, limit: string, units: string) =>
+        limit +
+        " " +
+        ([
+          "one",
+          "two",
+          "three",
+          "four",
+          "five",
+          "six",
+          "seven",
+          "eight",
+          "nine",
+        ].indexOf(units) +
+          1) +
+        "00",
+    )
     .replace(
       /\b(?:rs\.?\s*)?(\d+(?:,\d{3})*(?:\.\d+)?)\s*(?:rupees?|rupaye)?\s+ke andar\b/g,
       "under $1",

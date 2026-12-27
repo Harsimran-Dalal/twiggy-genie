@@ -33,12 +33,20 @@ export const streamProvider: Provider = async (name, ctx) => {
     tools: {
       search_restaurants: tool({
         description: ctx.descriptions.search_restaurants,
-        inputSchema: searchInput,
+        inputSchema: searchInput.omit({
+          city: true,
+          availability: true,
+          offset: true,
+        }),
         execute: (args) => ctx.execute("search_restaurants", args),
       }),
       get_menu: tool({
         description: ctx.descriptions.get_menu,
-        inputSchema: menuInput,
+        inputSchema: menuInput.omit({
+          city: true,
+          availability: true,
+          offset: true,
+        }),
         execute: (args) => ctx.execute("get_menu", args),
       }),
       view_cart: tool({

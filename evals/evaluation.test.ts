@@ -95,3 +95,42 @@ test("a quota checkpoint retains unknown costs and is left outside the completed
   expect(summary.taskSuccessRate).toBeNull();
   expect(summary.estimatedCostUsd).toBeNull();
 });
+
+test("a cheap unit price cannot pass a group request above the saved total", () => {
+  const row = data.intents.find((i) => i.id === 22)!;
+  const candidate = [...data.dishes.values()].find((d) => {
+    const venue = data.restaurants.get(d.restaurant_id);
+    return (
+      venue?.city === row.profile.city &&
+      venue.is_open &&
+      /chicken biryani/i.test(d.name) &&
+      d.price <= row.profile.budget &&
+      d.price * 2 > row.profile.budget
+    );
+  })!;
+  const restaurant = data.restaurants.get(candidate.restaurant_id)!;
+  const graded = grade(data, row, {
+    ...blank,
+    cards: [
+      {
+        dish_id: candidate.id,
+        restaurant_id: restaurant.id,
+        restaurant_name: restaurant.name,
+        dish_name: candidate.name,
+        spice_level: candidate.spice_level,
+        allergens: candidate.allergens,
+        veg_type: candidate.veg_type,
+        jain_friendly: candidate.jain_friendly,
+        eta: 30,
+        price: candidate.price,
+        image: "/images/genie-chef.webp",
+        rating: 4,
+      },
+    ],
+  });
+  expect(graded.passed).toBe(false);
+  expect(graded.violations.map((v) => v.category)).toEqual([
+    "quantity",
+    "budget",
+  ]);
+});

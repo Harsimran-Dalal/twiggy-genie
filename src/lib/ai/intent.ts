@@ -99,7 +99,13 @@ export function constraintsFor(message: string, previous: Constraints) {
   let unknown = false;
   for (const group of groups) {
     for (const item of group[1].split(/,|\band\b|\bor\b/)) {
-      const value = normalizeAllergen(item.trim().replace(/\s+please$/, ""));
+      const cleaned = item.trim().replace(/\s+please$/, "");
+      if (/^nuts?$/.test(cleaned)) {
+        exclusions.add("peanut");
+        exclusions.add("tree_nut");
+        continue;
+      }
+      const value = normalizeAllergen(cleaned);
       if (known.has(value)) exclusions.add(value);
       else if (
         value &&

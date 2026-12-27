@@ -2,6 +2,18 @@
 
 Record actual assistance and human decisions separately. Add dates, commands, outcomes and a revision identifier only when observed. Mark proposed changes, unreviewed decisions and unrun checks explicitly. Keep credentials, private traces and eval tokens out of this log.
 
+## Phase 11.5 | Agent accuracy
+
+### Human instructions
+
+The owner requested investigation of all nine baseline failures, independent regression tests, unchanged organizer expectations, and free-tier targeted and full reruns. GitHub and the deployed site are outside this change.
+
+### AI assistance
+
+The assistant traced the sanitized tool failures to city arguments crossing the model boundary. It checked geographic and dietary availability against the unchanged source catalogue, removed city selection from provider tools, and added scoped meal searches, portion-aware budget checks and context-based cart edits. Existing checkout authorization still runs through the same commerce services.
+
+The first regression run caught an ambiguous quantity pattern that intercepted a Jain diet change. The diet command now takes precedence. An initial evaluation launch also used mismatched loopback ports and submitted no chat turns. The final run uses the same port for the runner and app. [Failure analysis](reports/evaluation-failure-analysis.md)
+
 ## Phase 11.1 | Public repository review
 
 ### Human instructions

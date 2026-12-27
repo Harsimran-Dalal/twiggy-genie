@@ -225,7 +225,7 @@ export function FoodCard({
   const modal = useRef<HTMLDialogElement>(null);
   const root = useRef<HTMLElement>(null);
   const lock = useRef(false);
-  const [count, setCount] = useState(1),
+  const [count, setCount] = useState(dish.quantity ?? 1),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [added, setAdded] = useState(false);
@@ -382,7 +382,11 @@ export function FoodCard({
             ` \u00b7 ${dish.prep_minutes} min prep`}
         </p>
         <div className="mt-auto flex flex-wrap items-center justify-between gap-1 pt-1">
-          <strong>{inr.format(dish.price_inr)}</strong>
+          <strong>
+            {dish.quantity && dish.total_price !== undefined
+              ? `${inr.format(dish.total_price)} for ${dish.quantity}`
+              : inr.format(dish.price_inr)}
+          </strong>
           {quantity && change ? (
             <div className="step">
               <button
@@ -407,7 +411,7 @@ export function FoodCard({
               className="add"
               aria-label={"Add " + title}
               disabled={busy || disabled}
-              onClick={() => void add(1)}
+              onClick={() => void add(dish.quantity ?? 1)}
             >
               <Plus size={15} />
               {busy ? "Adding…" : "Add"}

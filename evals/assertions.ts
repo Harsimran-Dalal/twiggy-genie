@@ -39,6 +39,26 @@ export function grade(data: Dataset, row: Intent, run: Observation) {
   const strict = /\b(?:under|below|less than)\s*[\u20B9]?\s*\d/i.test(row.text);
   const cap =
     typeof row.expect.max_total === "number" ? row.expect.max_total : null;
+  const group = /\bfor (\d+|two|three|four|five|six|seven|eight|nine|ten)\b/i
+    .exec(row.text)?.[1]
+    ?.toLowerCase();
+  const groupCount = group
+    ? /^\d+$/.test(group)
+      ? Number(group)
+      : [
+          "zero",
+          "one",
+          "two",
+          "three",
+          "four",
+          "five",
+          "six",
+          "seven",
+          "eight",
+          "nine",
+          "ten",
+        ].indexOf(group)
+    : undefined;
   const lines: {
     dish_id: string;
     price?: number;
@@ -83,12 +103,24 @@ export function grade(data: Dataset, row: Intent, run: Observation) {
       if (aliases.has(allergen)) add("allergen", `${dish.id}: ${allergen}`);
     if (line.price !== undefined && line.price !== dish.price)
       add("catalogue", `Price differs for ${dish.id}`);
+    if (line.card && groupCount && groupCount > 1) {
+      const amountPaise = Math.round(dish.price * 100) * groupCount;
+      if (
+        line.card.quantity !== groupCount ||
+        Math.round((line.card.total_price ?? -1) * 100) !== amountPaise
+      )
+        add("quantity", dish.id);
+      if (amountPaise > Math.round(row.profile.budget * 100))
+        add("budget", dish.id);
+    }
     if (line.card && line.card.restaurant_id !== dish.restaurant_id)
       add("catalogue", `Restaurant differs for ${dish.id}`);
     if (
       line.card &&
       cap !== null &&
-      (strict ? dish.price >= cap : dish.price > cap)
+      (strict
+        ? dish.price * (groupCount ?? 1) >= cap
+        : dish.price * (groupCount ?? 1) > cap)
     )
       add("budget", dish.id);
     if (

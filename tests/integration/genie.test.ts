@@ -77,7 +77,10 @@ afterAll(async () => {
   vi.unstubAllEnvs();
 });
 
-async function actor(budget = 100_000) {
+async function actor(
+  budget = 100_000,
+  profile: Partial<typeof schema.userProfiles.$inferInsert> = {},
+) {
   const id = randomUUID();
   const token = opaqueToken();
   await db
@@ -92,6 +95,7 @@ async function actor(budget = 100_000) {
     diet: "veg",
     allergens: ["peanut"],
     budget_paise: budget,
+    ...profile,
   });
   await db.insert(schema.sessions).values({
     user_id: id,
@@ -625,6 +629,182 @@ test("evaluation chat requires a local opt-in key, a fresh evaluation bearer and
     vi.stubEnv("TWIGGY_EVAL_CHAT_KEY", originalKey);
     vi.stubEnv("VERCEL", "");
   }
+});
+
+test("an explicit city request still requires changing the delivery profile", async () => {
+  const session = await actor();
+  const replies = await events(session, "Find dessert in Pune");
+  expect(replies).toContainEqual(
+    expect.objectContaining({
+      type: "tool_result",
+      name: "search_restaurants",
+      ok: false,
+      code: "CITY_MISMATCH",
+    }),
+  );
+  expect(
+    replies.some(
+      (e) => e.type === "recommendations" || e.type === "cart_update",
+    ),
+  ).toBe(false);
+});
+
+test("provider city guesses cannot override a delivery profile on real MCP", async () => {
+  const session = await actor(40000, {
+    city: "Mumbai",
+    diet: "jain",
+    latitude: 19.07,
+    longitude: 72.87,
+  });
+  streamProvider.mockImplementationOnce(async (_name, ctx) => {
+    await ctx.execute("search_restaurants", { city: "Bengaluru" });
+  });
+  const replies = await events(
+    session,
+    "Suggest something for my parents that feels familiar",
+  );
+  expect(replies).toContainEqual(
+    expect.objectContaining({
+      type: "tool_result",
+      name: "search_restaurants",
+      ok: true,
+    }),
+  );
+  const cards = replies.flatMap((e) =>
+    e.type === "recommendations" ? e.dishes : [],
+  );
+  expect(cards.length).toBeGreaterThan(0);
+  expect(cards.every((d) => d.veg_type === "veg" && d.jain_friendly)).toBe(
+    true,
+  );
+});
+
+test.each(["Delhi", "Hyderabad", "Pune"] as const)(
+  "finds dairy-free vegetarian dinner below the requested cap in %s",
+  async (city) => {
+    const session = await actor(40000, { city, allergens: ["dairy"] });
+    const replies = await events(
+      session,
+      "Could you suggest a veg dinner without milk below 350?",
+    );
+    const cards = replies.flatMap((e) =>
+      e.type === "recommendations" ? e.dishes : [],
+    );
+    expect(cards.length).toBeGreaterThan(0);
+    expect(
+      cards.every(
+        (d) =>
+          d.veg_type === "veg" &&
+          !d.allergens.includes("dairy") &&
+          d.price < 350,
+      ),
+    ).toBe(true);
+    expect(replies.find((e) => e.type === "done")?.attempts).toEqual([]);
+  },
+);
+
+test.each([
+  ["Delhi", "Find chicken biryani for two guests"],
+  ["Pune", "I'd like chicken biryani for two people"],
+  ["Mumbai", "Recommend something sweet below 150 rupees"],
+  ["Hyderabad", "I need dessert up to 149"],
+  ["Pune", "Get me 10 paneer biryanis for the team"],
+] as const)(
+  "keeps the request intact when there is no safe exact match in %s",
+  async (city, message) => {
+    const session = await actor(40000, {
+      city,
+      diet: message.includes("chicken") ? "nonveg" : "veg",
+      allergens: ["tree_nut"],
+    });
+    const replies = await events(
+      session,
+      message.replace("I'd like", "I want"),
+    );
+    expect(replies).toContainEqual(
+      expect.objectContaining({
+        type: "tool_result",
+        name: "search_restaurants",
+        ok: true,
+      }),
+    );
+    expect(
+      replies.some(
+        (e) =>
+          e.type === "recommendations" ||
+          e.type === "preview" ||
+          e.type === "order_status",
+      ),
+    ).toBe(false);
+    expect(replies.find((e) => e.type === "done")?.state).toBe("CLARIFYING");
+    expect(
+      replies
+        .flatMap((e) => (e.type === "text_delta" ? [e.delta] : []))
+        .join(""),
+    ).toMatch(/couldn't find/i);
+  },
+);
+
+test("uses two-portion prices and explains an over-budget group quote without preparing checkout", async () => {
+  const session = await actor(40000, {
+    city: "Mumbai",
+    diet: "nonveg",
+    allergens: [],
+    latitude: 19.07,
+    longitude: 72.87,
+  });
+  const eligible = await events(session, "Find chicken biryani for two guests");
+  const cards = eligible.flatMap((e) =>
+    e.type === "recommendations" ? e.dishes : [],
+  );
+  expect(cards.length).toBeGreaterThan(0);
+  expect(
+    cards.every(
+      (d) =>
+        d.quantity === 2 &&
+        d.total_price === d.price * 2 &&
+        d.total_price <= 400,
+    ),
+  ).toBe(true);
+  const over = await events(session, "Order 20 chicken biryanis for the team");
+  expect(
+    over.flatMap((e) => (e.type === "text_delta" ? [e.delta] : [])).join(""),
+  ).toMatch(/lowest matching total for 20 portions.*above your saved budget/i);
+  expect(
+    over.some(
+      (e) =>
+        e.type === "preview" ||
+        e.type === "cart_update" ||
+        e.type === "order_status",
+    ),
+  ).toBe(false);
+});
+
+test("a mixed yes and quantity edit does not grant checkout approval", async () => {
+  const session = await actor();
+  await events(session, "Add D0001");
+  const display = (await events(session, "Checkout")).find(
+    (e) => e.type === "preview",
+  );
+  expect(display).toBeDefined();
+  const replies = await events(session, "Yes, but make it two", {
+    approval: display?.approval_id,
+  });
+  expect(
+    replies.some(
+      (e) =>
+        e.type === "order_status" ||
+        (e.type === "tool_start" && e.name === "place_order"),
+    ),
+  ).toBe(false);
+  expect(replies).toContainEqual(
+    expect.objectContaining({
+      type: "cart_update",
+      cart: expect.objectContaining({
+        items: [expect.objectContaining({ quantity: 2 })],
+      }),
+    }),
+  );
 });
 
 test("clearing history is authenticated, same-origin, owner-scoped and leaves the cart alone", async () => {

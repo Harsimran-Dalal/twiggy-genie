@@ -21,6 +21,7 @@ const searchFields = {
   search_mode: z.enum(["all", "dish", "restaurant", "cuisine"]).optional(),
   ...restrictions,
   city: city.optional(),
+  quantity: quantity.optional(),
   cuisine: queryText.optional(),
   restaurant_name: queryText.optional(),
   dish_name: queryText.optional(),

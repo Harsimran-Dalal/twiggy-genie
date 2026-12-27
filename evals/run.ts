@@ -69,7 +69,9 @@ async function run() {
     );
   const name = option("--run", "official");
   if (!/^[a-z0-9-]{1,64}$/.test(name)) fail("Invalid run name");
-  const only = option("--case", "");
+  const only = option("--case", "").split(",").filter(Boolean);
+  if (only.some((id) => !data.intents.some((row) => String(row.id) === id)))
+    fail("Unknown intent ID");
   const after = Number(option("--after", "0"));
   const count = Number(option("--max", "40"));
   const pauseMs = Number(option("--delay", "1500"));
@@ -106,7 +108,7 @@ async function run() {
   }
   const latest = new Map(checkpoint.history.map((r) => [r.id, r]));
   const candidates = data.intents.filter(
-    (row) => row.id > after && (!only || String(row.id) === only),
+    (row) => row.id > after && (!only.length || only.includes(String(row.id))),
   );
   if (!candidates.length) fail("Unknown intent ID");
   const pool = new Pool({

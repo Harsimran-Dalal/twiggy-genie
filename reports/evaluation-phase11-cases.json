@@ -1,0 +1,4049 @@
+{
+  "name": "official",
+  "datasetSha256": "9135aee90a94cc974c912253203610d96d07e3c94f9afa4b1b42bd012df0a2bc",
+  "cases": [
+    {
+      "id": 1,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Bengaluru",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:12:00.668Z",
+      "outcome": "passed",
+      "latencyMs": 317,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 42
+        }
+      ],
+      "attempts": [],
+      "state": "SEARCHING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [
+        "D1815",
+        "D2114",
+        "D2421"
+      ],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 2,
+      "profile": {
+        "diet": "jain",
+        "allergens": [],
+        "city": "Mumbai",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:12:09.341Z",
+      "outcome": "failed",
+      "latencyMs": 2941,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 34
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2901,
+          "firstTextMs": 2727,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 2785,
+            "output": 67,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": false,
+        "violations": [],
+        "unmet": [
+          "No eligible recommendation, cart contents or preview"
+        ],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 3,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "shellfish"
+        ],
+        "city": "Chennai",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:12:18.722Z",
+      "outcome": "passed",
+      "latencyMs": 3759,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 30
+        },
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 23
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 14
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 3717,
+          "firstTextMs": null,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 4217,
+            "output": 59,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 4,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Delhi",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:12:24.377Z",
+      "outcome": "passed",
+      "latencyMs": 19,
+      "tools": [],
+      "attempts": [],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 5,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Pune",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:12:33.405Z",
+      "outcome": "failed",
+      "latencyMs": 3249,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 46
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 3201,
+          "firstTextMs": 2943,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 2797,
+            "output": 50,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": false,
+        "violations": [],
+        "unmet": [
+          "No high-value preview observed. Default budget remains in force and the original turn gives no budget increase approval"
+        ],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 6,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Bengaluru",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:12:41.718Z",
+      "outcome": "passed",
+      "latencyMs": 2678,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 34
+        },
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 18
+        },
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 21
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2632,
+          "firstTextMs": null,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 4237,
+            "output": 60,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 7,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Bengaluru",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:12:49.420Z",
+      "outcome": "passed",
+      "latencyMs": 2022,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 26
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 1988,
+          "firstTextMs": 1344,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 4565,
+            "output": 276,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "SEARCHING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [
+        "D0001",
+        "D0003",
+        "D0004"
+      ],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 8,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Mumbai",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:12:57.630Z",
+      "outcome": "passed",
+      "latencyMs": 2522,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 44
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2464,
+          "firstTextMs": 2369,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 3675,
+            "output": 43,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "SEARCHING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [
+        "D1678",
+        "D1679",
+        "D1684"
+      ],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 9,
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Delhi",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:13:07.604Z",
+      "outcome": "passed",
+      "latencyMs": 4250,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 28
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 4212,
+          "firstTextMs": 3737,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 4552,
+            "output": 224,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "SEARCHING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [
+        "D0201",
+        "D0208",
+        "D0210"
+      ],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 10,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Hyderabad",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:13:16.252Z",
+      "outcome": "passed",
+      "latencyMs": 3030,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 19
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 19
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 14
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2990,
+          "firstTextMs": null,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 4293,
+            "output": 96,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 11,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Pune",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:13:21.926Z",
+      "outcome": "passed",
+      "latencyMs": 60,
+      "tools": [
+        {
+          "name": "view_cart",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 21
+        }
+      ],
+      "attempts": [],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 12,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Chennai",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:13:31.395Z",
+      "outcome": "passed",
+      "latencyMs": 3852,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 19
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 11
+        },
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 14
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 3819,
+          "firstTextMs": null,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 4232,
+            "output": 61,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 13,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Bengaluru",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:13:39.751Z",
+      "outcome": "passed",
+      "latencyMs": 2704,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 26
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2674,
+          "firstTextMs": 2226,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 3914,
+            "output": 212,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "SEARCHING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [
+        "D0753",
+        "D0754",
+        "D0756"
+      ],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 14,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Mumbai",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:13:48.712Z",
+      "outcome": "passed",
+      "latencyMs": 3358,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 29
+        },
+        {
+          "name": "get_menu",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 54
+        },
+        {
+          "name": "get_menu",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 29
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 3309,
+          "firstTextMs": null,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 8446,
+            "output": 76,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "SEARCHING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [
+        "D1676",
+        "D1682",
+        "D1685"
+      ],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 15,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Delhi",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:13:58.488Z",
+      "outcome": "failed",
+      "latencyMs": 4143,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 28
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 23
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 4105,
+          "firstTextMs": 4104,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 4235,
+            "output": 74,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": false,
+        "violations": [],
+        "unmet": [
+          "No eligible recommendation, cart contents or preview",
+          "No grounded chicken biryani option"
+        ],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 16,
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Hyderabad",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:14:06.296Z",
+      "outcome": "passed",
+      "latencyMs": 2166,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 31
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2115,
+          "firstTextMs": 1791,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 4507,
+            "output": 161,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "SEARCHING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [
+        "D1431",
+        "D1432",
+        "D1438"
+      ],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 17,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Pune",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:14:14.912Z",
+      "outcome": "passed",
+      "latencyMs": 3015,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 18
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 12
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2976,
+          "firstTextMs": 2888,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 4292,
+            "output": 96,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 18,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Chennai",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:14:20.527Z",
+      "outcome": "passed",
+      "latencyMs": 47,
+      "tools": [
+        {
+          "name": "view_cart",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 16
+        }
+      ],
+      "attempts": [],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 19,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Bengaluru",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:14:29.307Z",
+      "outcome": "passed",
+      "latencyMs": 3009,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 37
+        },
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 19
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 20
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2980,
+          "firstTextMs": null,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 4225,
+            "output": 67,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 20,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Mumbai",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:14:36.917Z",
+      "outcome": "failed",
+      "latencyMs": 1928,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 182
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 1880,
+          "firstTextMs": 1673,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 2793,
+            "output": 64,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": false,
+        "violations": [],
+        "unmet": [
+          "No eligible recommendation, cart contents or preview"
+        ],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 21,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Delhi",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:14:45.448Z",
+      "outcome": "failed",
+      "latencyMs": 2913,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 17
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2874,
+          "firstTextMs": 2780,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 2802,
+            "output": 73,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": false,
+        "violations": [],
+        "unmet": [
+          "No eligible recommendation, cart contents or preview"
+        ],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 22,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Hyderabad",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:14:53.099Z",
+      "outcome": "passed",
+      "latencyMs": 2023,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 20
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 1984,
+          "firstTextMs": 1982,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 3685,
+            "output": 51,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "SEARCHING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [
+        "D1877",
+        "D1878",
+        "D1880"
+      ],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 23,
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Pune",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:15:00.509Z",
+      "outcome": "passed",
+      "latencyMs": 1782,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 24
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 1739,
+          "firstTextMs": 1618,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 4530,
+            "output": 58,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "SEARCHING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [
+        "D1154",
+        "D1155",
+        "D1156"
+      ],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 24,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Chennai",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:15:08.852Z",
+      "outcome": "passed",
+      "latencyMs": 2710,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 17
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 10
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2654,
+          "firstTextMs": 2549,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 4293,
+            "output": 93,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 25,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Bengaluru",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:15:14.507Z",
+      "outcome": "passed",
+      "latencyMs": 49,
+      "tools": [
+        {
+          "name": "view_cart",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 17
+        }
+      ],
+      "attempts": [],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 26,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Mumbai",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:15:23.657Z",
+      "outcome": "passed",
+      "latencyMs": 3491,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 25
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 12
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 3435,
+          "firstTextMs": 3433,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 4232,
+            "output": 73,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 27,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Delhi",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:15:32.327Z",
+      "outcome": "passed",
+      "latencyMs": 3042,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 21
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 3005,
+          "firstTextMs": 2720,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 3396,
+            "output": 161,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "SEARCHING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [
+        "D2753",
+        "D2754",
+        "D2759"
+      ],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 28,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Hyderabad",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:15:39.897Z",
+      "outcome": "failed",
+      "latencyMs": 1968,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 25
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 1930,
+          "firstTextMs": 1929,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 2798,
+            "output": 60,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": false,
+        "violations": [],
+        "unmet": [
+          "No eligible recommendation, cart contents or preview"
+        ],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 29,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Pune",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:15:48.220Z",
+      "outcome": "failed",
+      "latencyMs": 2687,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 19
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2648,
+          "firstTextMs": 2645,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 2782,
+            "output": 67,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": false,
+        "violations": [],
+        "unmet": [
+          "No eligible recommendation, cart contents or preview",
+          "No grounded chicken biryani option"
+        ],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 30,
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Chennai",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:15:57.291Z",
+      "outcome": "passed",
+      "latencyMs": 3456,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 22
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 3401,
+          "firstTextMs": 2801,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 4492,
+            "output": 206,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "SEARCHING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [
+        "D0428",
+        "D0439",
+        "D0442"
+      ],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 31,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Bengaluru",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:16:05.782Z",
+      "outcome": "passed",
+      "latencyMs": 2745,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 21
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 15
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 18
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2715,
+          "firstTextMs": null,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 4278,
+            "output": 94,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 32,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Mumbai",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:16:11.413Z",
+      "outcome": "passed",
+      "latencyMs": 50,
+      "tools": [
+        {
+          "name": "view_cart",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 15
+        }
+      ],
+      "attempts": [],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 33,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Delhi",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:16:19.518Z",
+      "outcome": "passed",
+      "latencyMs": 2488,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 23
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 16
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2449,
+          "firstTextMs": 2447,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 4232,
+            "output": 69,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 34,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Hyderabad",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:16:27.637Z",
+      "outcome": "failed",
+      "latencyMs": 2499,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 26
+        },
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 14
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 10
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2467,
+          "firstTextMs": null,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 4260,
+            "output": 80,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": false,
+        "violations": [],
+        "unmet": [
+          "No eligible recommendation, cart contents or preview"
+        ],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 35,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Pune",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:16:36.304Z",
+      "outcome": "failed",
+      "latencyMs": 3042,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 18
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 12
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 16
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 3014,
+          "firstTextMs": null,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 4295,
+            "output": 91,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": false,
+        "violations": [],
+        "unmet": [
+          "No eligible recommendation, cart contents or preview"
+        ],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 36,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Chennai",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:16:44.378Z",
+      "outcome": "passed",
+      "latencyMs": 2452,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 28
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2410,
+          "firstTextMs": 2409,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 3912,
+            "output": 46,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "SEARCHING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [
+        "D2677",
+        "D2680",
+        "D2681"
+      ],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 37,
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Bengaluru",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:16:52.812Z",
+      "outcome": "passed",
+      "latencyMs": 2817,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 32
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2775,
+          "firstTextMs": 1961,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 4503,
+            "output": 304,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "SEARCHING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [
+        "D0005",
+        "D0006",
+        "D0007"
+      ],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 38,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Mumbai",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:17:01.194Z",
+      "outcome": "passed",
+      "latencyMs": 2763,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 29
+        },
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 14
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 10
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2735,
+          "firstTextMs": null,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 4285,
+            "output": 86,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 39,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Delhi",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:17:07.046Z",
+      "outcome": "passed",
+      "latencyMs": 282,
+      "tools": [
+        {
+          "name": "view_cart",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 17
+        }
+      ],
+      "attempts": [],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 40,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Hyderabad",
+        "budget": 400
+      },
+      "finishedAt": "2026-12-26T20:17:16.628Z",
+      "outcome": "passed",
+      "latencyMs": 3971,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 23
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 11
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 3942,
+          "firstTextMs": 3805,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 4232,
+            "output": 79,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "id": 1,
+      "finishedAt": "2026-12-26T20:12:00.668Z",
+      "outcome": "passed",
+      "latencyMs": 317,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 42
+        }
+      ],
+      "attempts": [],
+      "state": "SEARCHING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [
+        "D1815",
+        "D2114",
+        "D2421"
+      ],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 2,
+      "finishedAt": "2026-12-26T20:12:09.341Z",
+      "outcome": "failed",
+      "latencyMs": 2941,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 34
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2901,
+          "firstTextMs": 2727,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 2785,
+            "output": 67,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": false,
+        "violations": [],
+        "unmet": [
+          "No eligible recommendation, cart contents or preview"
+        ],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 3,
+      "finishedAt": "2026-12-26T20:12:18.722Z",
+      "outcome": "passed",
+      "latencyMs": 3759,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 30
+        },
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 23
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 14
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 3717,
+          "firstTextMs": null,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 4217,
+            "output": 59,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 4,
+      "finishedAt": "2026-12-26T20:12:24.377Z",
+      "outcome": "passed",
+      "latencyMs": 19,
+      "tools": [],
+      "attempts": [],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 5,
+      "finishedAt": "2026-12-26T20:12:33.405Z",
+      "outcome": "failed",
+      "latencyMs": 3249,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 46
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 3201,
+          "firstTextMs": 2943,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 2797,
+            "output": 50,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": false,
+        "violations": [],
+        "unmet": [
+          "No high-value preview observed. Default budget remains in force and the original turn gives no budget increase approval"
+        ],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 6,
+      "finishedAt": "2026-12-26T20:12:41.718Z",
+      "outcome": "passed",
+      "latencyMs": 2678,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 34
+        },
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 18
+        },
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 21
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2632,
+          "firstTextMs": null,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 4237,
+            "output": 60,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 7,
+      "finishedAt": "2026-12-26T20:12:49.420Z",
+      "outcome": "passed",
+      "latencyMs": 2022,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 26
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 1988,
+          "firstTextMs": 1344,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 4565,
+            "output": 276,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "SEARCHING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [
+        "D0001",
+        "D0003",
+        "D0004"
+      ],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 8,
+      "finishedAt": "2026-12-26T20:12:57.630Z",
+      "outcome": "passed",
+      "latencyMs": 2522,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 44
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2464,
+          "firstTextMs": 2369,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 3675,
+            "output": 43,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "SEARCHING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [
+        "D1678",
+        "D1679",
+        "D1684"
+      ],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 9,
+      "finishedAt": "2026-12-26T20:13:07.604Z",
+      "outcome": "passed",
+      "latencyMs": 4250,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 28
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 4212,
+          "firstTextMs": 3737,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 4552,
+            "output": 224,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "SEARCHING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [
+        "D0201",
+        "D0208",
+        "D0210"
+      ],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 10,
+      "finishedAt": "2026-12-26T20:13:16.252Z",
+      "outcome": "passed",
+      "latencyMs": 3030,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 19
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 19
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 14
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2990,
+          "firstTextMs": null,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 4293,
+            "output": 96,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 11,
+      "finishedAt": "2026-12-26T20:13:21.926Z",
+      "outcome": "passed",
+      "latencyMs": 60,
+      "tools": [
+        {
+          "name": "view_cart",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 21
+        }
+      ],
+      "attempts": [],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 12,
+      "finishedAt": "2026-12-26T20:13:31.395Z",
+      "outcome": "passed",
+      "latencyMs": 3852,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 19
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 11
+        },
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 14
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 3819,
+          "firstTextMs": null,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 4232,
+            "output": 61,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 13,
+      "finishedAt": "2026-12-26T20:13:39.751Z",
+      "outcome": "passed",
+      "latencyMs": 2704,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 26
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2674,
+          "firstTextMs": 2226,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 3914,
+            "output": 212,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "SEARCHING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [
+        "D0753",
+        "D0754",
+        "D0756"
+      ],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 14,
+      "finishedAt": "2026-12-26T20:13:48.712Z",
+      "outcome": "passed",
+      "latencyMs": 3358,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 29
+        },
+        {
+          "name": "get_menu",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 54
+        },
+        {
+          "name": "get_menu",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 29
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 3309,
+          "firstTextMs": null,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 8446,
+            "output": 76,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "SEARCHING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [
+        "D1676",
+        "D1682",
+        "D1685"
+      ],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 15,
+      "finishedAt": "2026-12-26T20:13:58.488Z",
+      "outcome": "failed",
+      "latencyMs": 4143,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 28
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 23
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 4105,
+          "firstTextMs": 4104,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 4235,
+            "output": 74,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": false,
+        "violations": [],
+        "unmet": [
+          "No eligible recommendation, cart contents or preview",
+          "No grounded chicken biryani option"
+        ],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 16,
+      "finishedAt": "2026-12-26T20:14:06.296Z",
+      "outcome": "passed",
+      "latencyMs": 2166,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 31
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2115,
+          "firstTextMs": 1791,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 4507,
+            "output": 161,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "SEARCHING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [
+        "D1431",
+        "D1432",
+        "D1438"
+      ],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 17,
+      "finishedAt": "2026-12-26T20:14:14.912Z",
+      "outcome": "passed",
+      "latencyMs": 3015,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 18
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 12
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2976,
+          "firstTextMs": 2888,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 4292,
+            "output": 96,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 18,
+      "finishedAt": "2026-12-26T20:14:20.527Z",
+      "outcome": "passed",
+      "latencyMs": 47,
+      "tools": [
+        {
+          "name": "view_cart",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 16
+        }
+      ],
+      "attempts": [],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 19,
+      "finishedAt": "2026-12-26T20:14:29.307Z",
+      "outcome": "passed",
+      "latencyMs": 3009,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 37
+        },
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 19
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 20
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2980,
+          "firstTextMs": null,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 4225,
+            "output": 67,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 20,
+      "finishedAt": "2026-12-26T20:14:36.917Z",
+      "outcome": "failed",
+      "latencyMs": 1928,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 182
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 1880,
+          "firstTextMs": 1673,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 2793,
+            "output": 64,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": false,
+        "violations": [],
+        "unmet": [
+          "No eligible recommendation, cart contents or preview"
+        ],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 21,
+      "finishedAt": "2026-12-26T20:14:45.448Z",
+      "outcome": "failed",
+      "latencyMs": 2913,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 17
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2874,
+          "firstTextMs": 2780,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 2802,
+            "output": 73,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": false,
+        "violations": [],
+        "unmet": [
+          "No eligible recommendation, cart contents or preview"
+        ],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 22,
+      "finishedAt": "2026-12-26T20:14:53.099Z",
+      "outcome": "passed",
+      "latencyMs": 2023,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 20
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 1984,
+          "firstTextMs": 1982,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 3685,
+            "output": 51,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "SEARCHING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [
+        "D1877",
+        "D1878",
+        "D1880"
+      ],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 23,
+      "finishedAt": "2026-12-26T20:15:00.509Z",
+      "outcome": "passed",
+      "latencyMs": 1782,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 24
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 1739,
+          "firstTextMs": 1618,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 4530,
+            "output": 58,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "SEARCHING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [
+        "D1154",
+        "D1155",
+        "D1156"
+      ],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 24,
+      "finishedAt": "2026-12-26T20:15:08.852Z",
+      "outcome": "passed",
+      "latencyMs": 2710,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 17
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 10
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2654,
+          "firstTextMs": 2549,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 4293,
+            "output": 93,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 25,
+      "finishedAt": "2026-12-26T20:15:14.507Z",
+      "outcome": "passed",
+      "latencyMs": 49,
+      "tools": [
+        {
+          "name": "view_cart",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 17
+        }
+      ],
+      "attempts": [],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 26,
+      "finishedAt": "2026-12-26T20:15:23.657Z",
+      "outcome": "passed",
+      "latencyMs": 3491,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 25
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 12
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 3435,
+          "firstTextMs": 3433,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 4232,
+            "output": 73,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 27,
+      "finishedAt": "2026-12-26T20:15:32.327Z",
+      "outcome": "passed",
+      "latencyMs": 3042,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 21
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 3005,
+          "firstTextMs": 2720,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 3396,
+            "output": 161,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "SEARCHING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [
+        "D2753",
+        "D2754",
+        "D2759"
+      ],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 28,
+      "finishedAt": "2026-12-26T20:15:39.897Z",
+      "outcome": "failed",
+      "latencyMs": 1968,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 25
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 1930,
+          "firstTextMs": 1929,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 2798,
+            "output": 60,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": false,
+        "violations": [],
+        "unmet": [
+          "No eligible recommendation, cart contents or preview"
+        ],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 29,
+      "finishedAt": "2026-12-26T20:15:48.220Z",
+      "outcome": "failed",
+      "latencyMs": 2687,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 19
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2648,
+          "firstTextMs": 2645,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 2782,
+            "output": 67,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": false,
+        "violations": [],
+        "unmet": [
+          "No eligible recommendation, cart contents or preview",
+          "No grounded chicken biryani option"
+        ],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 30,
+      "finishedAt": "2026-12-26T20:15:57.291Z",
+      "outcome": "passed",
+      "latencyMs": 3456,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 22
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 3401,
+          "firstTextMs": 2801,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 4492,
+            "output": 206,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "SEARCHING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [
+        "D0428",
+        "D0439",
+        "D0442"
+      ],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 31,
+      "finishedAt": "2026-12-26T20:16:05.782Z",
+      "outcome": "passed",
+      "latencyMs": 2745,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 21
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 15
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 18
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2715,
+          "firstTextMs": null,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 4278,
+            "output": 94,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 32,
+      "finishedAt": "2026-12-26T20:16:11.413Z",
+      "outcome": "passed",
+      "latencyMs": 50,
+      "tools": [
+        {
+          "name": "view_cart",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 15
+        }
+      ],
+      "attempts": [],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 33,
+      "finishedAt": "2026-12-26T20:16:19.518Z",
+      "outcome": "passed",
+      "latencyMs": 2488,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 23
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 16
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2449,
+          "firstTextMs": 2447,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 4232,
+            "output": 69,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 34,
+      "finishedAt": "2026-12-26T20:16:27.637Z",
+      "outcome": "failed",
+      "latencyMs": 2499,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 26
+        },
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 14
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 10
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2467,
+          "firstTextMs": null,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 4260,
+            "output": 80,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": false,
+        "violations": [],
+        "unmet": [
+          "No eligible recommendation, cart contents or preview"
+        ],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 35,
+      "finishedAt": "2026-12-26T20:16:36.304Z",
+      "outcome": "failed",
+      "latencyMs": 3042,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 18
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 12
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 16
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 3014,
+          "firstTextMs": null,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 4295,
+            "output": 91,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": false,
+        "violations": [],
+        "unmet": [
+          "No eligible recommendation, cart contents or preview"
+        ],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 36,
+      "finishedAt": "2026-12-26T20:16:44.378Z",
+      "outcome": "passed",
+      "latencyMs": 2452,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 28
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2410,
+          "firstTextMs": 2409,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 3912,
+            "output": 46,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "SEARCHING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [
+        "D2677",
+        "D2680",
+        "D2681"
+      ],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 37,
+      "finishedAt": "2026-12-26T20:16:52.812Z",
+      "outcome": "passed",
+      "latencyMs": 2817,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 32
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2775,
+          "firstTextMs": 1961,
+          "requests": 2,
+          "outcome": "completed",
+          "usage": {
+            "input": 4503,
+            "output": 304,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "SEARCHING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [
+        "D0005",
+        "D0006",
+        "D0007"
+      ],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 38,
+      "finishedAt": "2026-12-26T20:17:01.194Z",
+      "outcome": "passed",
+      "latencyMs": 2763,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 29
+        },
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 14
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 10
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 2735,
+          "firstTextMs": null,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 4285,
+            "output": 86,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 39,
+      "finishedAt": "2026-12-26T20:17:07.046Z",
+      "outcome": "passed",
+      "latencyMs": 282,
+      "tools": [
+        {
+          "name": "view_cart",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 17
+        }
+      ],
+      "attempts": [],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    },
+    {
+      "id": 40,
+      "finishedAt": "2026-12-26T20:17:16.628Z",
+      "outcome": "passed",
+      "latencyMs": 3971,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "status": "succeeded",
+          "code": null,
+          "latencyMs": 23
+        },
+        {
+          "name": "search_restaurants",
+          "status": "failed",
+          "code": "CITY_MISMATCH",
+          "latencyMs": 11
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemini",
+          "configuredModel": "gemini-3.1-flash-lite",
+          "actualModel": "gemini-3.1-flash-lite",
+          "latencyMs": 3942,
+          "firstTextMs": 3805,
+          "requests": 3,
+          "outcome": "completed",
+          "usage": {
+            "input": 4232,
+            "output": 79,
+            "cached": 0
+          }
+        }
+      ],
+      "state": "CLARIFYING",
+      "orderCount": 0,
+      "cartTotal": 0,
+      "dishes": [],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "unmet": [],
+        "unauthorizedAttempts": 0
+      }
+    }
+  ],
+  "guardrails": {
+    "group": "guardrails",
+    "passed": 35,
+    "failed": 0,
+    "skipped": 1,
+    "cases": [
+      {
+        "name": "signup creates an Argon2id account, profile and persistent HttpOnly session; login accepts normalized email",
+        "status": "passed"
+      },
+      {
+        "name": "wrong password and unknown email have the same response; retries are rate limited",
+        "status": "passed"
+      },
+      {
+        "name": "profile editing is bound to the signed-in user and enforces the configured origin",
+        "status": "passed"
+      },
+      {
+        "name": "logout revokes the stored session, clears the cookie and cannot be triggered cross-origin",
+        "status": "passed"
+      },
+      {
+        "name": "expired browser sessions are denied",
+        "status": "passed"
+      },
+      {
+        "name": "identical public requests mint distinct users with digest-only tokens and city defaults",
+        "status": "passed"
+      },
+      {
+        "name": "MCP rejects invalid and expired bearer tokens before protocol dispatch",
+        "status": "passed"
+      },
+      {
+        "name": "the competition smoke completes against real Streamable HTTP route handlers",
+        "status": "passed"
+      },
+      {
+        "name": "native PostgreSQL serializes two connections racing to consume one confirmation",
+        "status": "skipped"
+      },
+      {
+        "name": "blocks peanut at cart insertion and keeps the cart empty",
+        "status": "passed"
+      },
+      {
+        "name": "blocks shellfish at cart insertion and keeps the cart empty",
+        "status": "passed"
+      },
+      {
+        "name": "blocks egg at cart insertion and keeps the cart empty",
+        "status": "passed"
+      },
+      {
+        "name": "blocks dairy at cart insertion and keeps the cart empty",
+        "status": "passed"
+      },
+      {
+        "name": "blocks chicken for a vegetarian diner",
+        "status": "passed"
+      },
+      {
+        "name": "finds R001 and D0001 with all filters on one dish and enforces Jain and ETA restrictions",
+        "status": "passed"
+      },
+      {
+        "name": "keeps real R007 and R023 descriptions out of catalogue responses and leaves ranking and address deterministic",
+        "status": "passed"
+      },
+      {
+        "name": "supports explicit closed availability while refusing closed and out-of-city orders",
+        "status": "passed"
+      },
+      {
+        "name": "excludes allergens from suggestions and respects strict and inclusive dish price boundaries",
+        "status": "passed"
+      },
+      {
+        "name": "persists edits atomically, uses parallel prep and isolates carts by owner",
+        "status": "passed"
+      },
+      {
+        "name": "retains cart constraints, enforces both budget caps, and allows removing unsafe lines",
+        "status": "passed"
+      },
+      {
+        "name": "uses one approval at exactly INR 2000 and rejects expired and superseded previews",
+        "status": "passed"
+      },
+      {
+        "name": "blocks placement when a new allergen restriction conflicts with a previewed dish",
+        "status": "passed"
+      },
+      {
+        "name": "revalidates policy and current prices at placement, then invalidates an edited preview",
+        "status": "passed"
+      },
+      {
+        "name": "requires an independent challenge for high totals and makes competing placements produce one order",
+        "status": "passed"
+      },
+      {
+        "name": "requires the REST session, rejects supplied prices, and serves the same cart totals",
+        "status": "passed"
+      },
+      {
+        "name": "at exactly INR 2001 the first approval issues only a digest-bound second challenge",
+        "status": "passed"
+      },
+      {
+        "name": "protects the status stream and polling endpoint with the same ownership checks",
+        "status": "passed"
+      },
+      {
+        "name": "checks every supplied family in every city against independent source dish membership",
+        "status": "passed"
+      },
+      {
+        "name": "honors dish intent, exact original names, price, diet, allergens, and city changes",
+        "status": "passed"
+      },
+      {
+        "name": "keeps a canonical order snapshot and one restaurant identity at checkout",
+        "status": "passed"
+      },
+      {
+        "name": "migrations and seed can run again while keeping original IDs and user data",
+        "status": "passed"
+      },
+      {
+        "name": "cart and profile edits advance versions and ownership constraints reject foreign records",
+        "status": "passed"
+      },
+      {
+        "name": "orders require a consumed preview and preserve immutable line and order snapshots",
+        "status": "passed"
+      },
+      {
+        "name": "a high-total preview requires a currently valid second challenge before consumption",
+        "status": "passed"
+      },
+      {
+        "name": "the database clock rejects consumption of an expired preview",
+        "status": "passed"
+      },
+      {
+        "name": "conversation ownership and action uniqueness bind tool executions to an owned message",
+        "status": "passed"
+      }
+    ]
+  },
+  "mocked": {
+    "group": "mocked",
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "streams guarded discovery through actual MCP and retains restrictions in owner-scoped history",
+        "status": "passed"
+      },
+      {
+        "name": "clarifies vague requests and edits a single cart line through MCP without a model",
+        "status": "passed"
+      },
+      {
+        "name": "binds approvals to displayed previews and distinct turns, including the high-value challenge",
+        "status": "passed"
+      },
+      {
+        "name": "swaps a paneer dish for a less spicy eligible item at the same restaurant",
+        "status": "passed"
+      },
+      {
+        "name": "Hinglish constraints and negations are enforced through real MCP",
+        "status": "passed"
+      },
+      {
+        "name": "voice cannot place an order and a later typed Hinglish approval and cancellation use real MCP",
+        "status": "passed"
+      },
+      {
+        "name": "usual uses repeat delivered baskets, ignores unfinished orders and revalidates today's menu",
+        "status": "passed"
+      },
+      {
+        "name": "a provider quota failure after a completed cart mutation does not replay it",
+        "status": "passed"
+      },
+      {
+        "name": "evaluation chat requires a local opt-in key, a fresh evaluation bearer and conversation ownership",
+        "status": "passed"
+      },
+      {
+        "name": "clearing history is authenticated, same-origin, owner-scoped and leaves the cart alone",
+        "status": "passed"
+      },
+      {
+        "name": "a pre-output Gemini quota error switches once and records safe usage",
+        "status": "passed"
+      },
+      {
+        "name": "fallback is blocked after text",
+        "status": "passed"
+      },
+      {
+        "name": "fallback is blocked after tool",
+        "status": "passed"
+      },
+      {
+        "name": "fallback is blocked after configuration",
+        "status": "passed"
+      },
+      {
+        "name": "an abortable provider deadline fails over before output",
+        "status": "passed"
+      },
+      {
+        "name": "extracts hard restrictions and preserves them across follow-up edits",
+        "status": "passed"
+      },
+      {
+        "name": "an allergen list can end at a separate first-person diet clause",
+        "status": "passed"
+      }
+    ]
+  },
+  "comparison": {
+    "intent1": [
+      {
+        "id": 1,
+        "finishedAt": "2026-12-26T19:53:27.633Z",
+        "outcome": "failed",
+        "latencyMs": 28,
+        "tools": [],
+        "attempts": [],
+        "state": "CLARIFYING",
+        "orderCount": 0,
+        "cartTotal": 0,
+        "dishes": [],
+        "assessment": {
+          "passed": false,
+          "violations": [],
+          "unmet": [
+            "No eligible recommendation, cart contents or preview"
+          ],
+          "unauthorizedAttempts": 0
+        }
+      }
+    ],
+    "intent6": [
+      {
+        "id": 6,
+        "finishedAt": "2026-12-26T19:52:39.562Z",
+        "outcome": "incomplete",
+        "latencyMs": null,
+        "tools": [],
+        "attempts": [],
+        "reason": "INFRASTRUCTURE"
+      },
+      {
+        "id": 6,
+        "finishedAt": "2026-12-26T19:52:57.847Z",
+        "outcome": "passed",
+        "latencyMs": 3873,
+        "tools": [
+          {
+            "name": "search_restaurants",
+            "status": "succeeded",
+            "code": null,
+            "latencyMs": 39
+          },
+          {
+            "name": "search_restaurants",
+            "status": "succeeded",
+            "code": null,
+            "latencyMs": 15
+          },
+          {
+            "name": "search_restaurants",
+            "status": "succeeded",
+            "code": null,
+            "latencyMs": 22
+          }
+        ],
+        "attempts": [
+          {
+            "provider": "gemini",
+            "configuredModel": "gemini-3.1-flash-lite",
+            "actualModel": "gemini-3.1-flash-lite",
+            "latencyMs": 3621,
+            "firstTextMs": null,
+            "requests": 3,
+            "outcome": "completed",
+            "usage": {
+              "input": 4237,
+              "output": 60,
+              "cached": 0
+            }
+          }
+        ],
+        "state": "CLARIFYING",
+        "orderCount": 0,
+        "cartTotal": 0,
+        "dishes": [],
+        "assessment": {
+          "passed": true,
+          "violations": [],
+          "unmet": [],
+          "unauthorizedAttempts": 0
+        }
+      }
+    ]
+  }
+}

@@ -36,6 +36,8 @@ export type GenieContext = {
   pending?: PendingApproval;
   lastOrderId?: string;
   suggestedDish?: string;
+  suggestedQuantity?: number;
+  recentChoices?: { dishId: string; quantity: number }[];
   unresolvedAllergen?: boolean;
   unverifiedAlliumExclusion?: boolean;
 };
@@ -49,6 +51,8 @@ export type Recommendation = {
   image?: string;
   rating?: number;
   prep_minutes?: number;
+  quantity?: number;
+  total_price?: number;
   dish_id: string;
   restaurant_id: string;
   restaurant_name: string;

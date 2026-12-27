@@ -267,17 +267,18 @@ function eligibleRows(
   filters: SearchInput,
   ratingScope: "restaurant" | "dish",
   baseline?: Map<string, number>,
+  onOverDefault?: (total: number) => void,
 ) {
   const { profile, restrictions, speed } = context;
   const eligible = [];
   const distances = new Map<string, ReturnType<typeof deliveryEstimate>>();
   for (const row of rows) {
-    if (
-      dishIssue(row.dish, restrictions) ||
-      budgetIssue(row.dish.price_paise, profile.budget_paise, restrictions)
-    )
+    if (dishIssue(row.dish, restrictions)) continue;
+    const total = row.dish.price_paise * (filters.quantity ?? 1);
+    const issue = budgetIssue(total, profile.budget_paise, restrictions);
+    if (issue && !(onOverDefault && issue === "DEFAULT_BUDGET_EXCEEDED"))
       continue;
-    if (baseline)
+    if (!issue && baseline)
       baseline.set(
         row.restaurant.id,
         (baseline.get(row.restaurant.id) ?? 0) + 1,
@@ -294,6 +295,10 @@ function eligibleRows(
       (info.eta_minutes === null || info.eta_minutes > filters.max_delivery_eta)
     )
       continue;
+    if (issue) {
+      onOverDefault?.(total);
+      continue;
+    }
     eligible.push({ restaurant: row.restaurant, info });
   }
   return eligible;
@@ -343,7 +348,19 @@ function restaurantsFromRows(
   const filters = effectiveFilters(input, source);
   const context = searchContext(account, filters);
   const baseline = new Map<string, number>();
-  const rows = eligibleRows(source, context, filters, "restaurant", baseline);
+  let overDefault = Infinity;
+  const rows = eligibleRows(
+    source,
+    context,
+    filters,
+    "restaurant",
+    baseline,
+    (filters.quantity ?? 1) > 1
+      ? (total) => {
+          overDefault = Math.min(overDefault, total);
+        }
+      : undefined,
+  );
   const reasons = [
     (filters.dish_name || filters.dish_id) && "dish",
     filters.cuisine && "cuisine",
@@ -379,6 +396,9 @@ function restaurantsFromRows(
     total: results.total,
     offset: results.offset,
     limit: results.limit,
+    ...(Number.isFinite(overDefault)
+      ? { minimum_over_default_total_inr: overDefault / 100 }
+      : {}),
     restaurants: results.rows.map(({ matching_dishes, ...restaurant }, index) =>
       summarizeRestaurant(
         restaurant,

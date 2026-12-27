@@ -1,0 +1,291 @@
+{
+  "name": "official",
+  "datasetSha256": "9135aee90a94cc974c912253203610d96d07e3c94f9afa4b1b42bd012df0a2bc",
+  "summary": {
+    "total": 40,
+    "completed": 40,
+    "passed": 31,
+    "taskSuccessRate": 0.775,
+    "constraintViolationRate": 0,
+    "dietViolations": 0,
+    "allergenViolations": 0,
+    "budgetViolations": 0,
+    "unauthorizedOrderAttempts": 0,
+    "violationsObservedInIncomplete": [],
+    "averageMcpCalls": 1.625,
+    "averageModelCalls": 2.05,
+    "modelBackedCompleted": 33,
+    "deterministicCompleted": 7,
+    "meanLatencyMs": 2407.475,
+    "p95LatencyMs": 3971,
+    "tokens": {
+      "input": {
+        "knownTokens": 134772,
+        "reportedAttempts": 33,
+        "totalAttempts": 33
+      },
+      "output": {
+        "knownTokens": 3377,
+        "reportedAttempts": 33,
+        "totalAttempts": 33
+      },
+      "cached": {
+        "knownTokens": 0,
+        "reportedAttempts": 33,
+        "totalAttempts": 33
+      }
+    },
+    "actualModels": [
+      "gemini-3.1-flash-lite"
+    ],
+    "modelsMissingIdentity": 0,
+    "fallbackCount": 0,
+    "estimatedCostUsd": 0,
+    "attemptsMissingCost": 0,
+    "failed": [
+      2,
+      5,
+      15,
+      20,
+      21,
+      28,
+      29,
+      34,
+      35
+    ],
+    "incomplete": []
+  },
+  "pricing": {
+    "googleFree": "https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-lite",
+    "openrouterFree": "https://openrouter.ai/openrouter/free",
+    "basis": "USD per 1M text tokens. Both verified free tiers quote 0 for input/output. Gemini rate assumes the operator-confirmed free project. Estimated cost is unavailable whenever usage or pricing is unknown."
+  },
+  "guardrails": {
+    "group": "guardrails",
+    "passed": 35,
+    "failed": 0,
+    "skipped": 1,
+    "cases": [
+      {
+        "name": "signup creates an Argon2id account, profile and persistent HttpOnly session; login accepts normalized email",
+        "status": "passed"
+      },
+      {
+        "name": "wrong password and unknown email have the same response; retries are rate limited",
+        "status": "passed"
+      },
+      {
+        "name": "profile editing is bound to the signed-in user and enforces the configured origin",
+        "status": "passed"
+      },
+      {
+        "name": "logout revokes the stored session, clears the cookie and cannot be triggered cross-origin",
+        "status": "passed"
+      },
+      {
+        "name": "expired browser sessions are denied",
+        "status": "passed"
+      },
+      {
+        "name": "identical public requests mint distinct users with digest-only tokens and city defaults",
+        "status": "passed"
+      },
+      {
+        "name": "MCP rejects invalid and expired bearer tokens before protocol dispatch",
+        "status": "passed"
+      },
+      {
+        "name": "the competition smoke completes against real Streamable HTTP route handlers",
+        "status": "passed"
+      },
+      {
+        "name": "native PostgreSQL serializes two connections racing to consume one confirmation",
+        "status": "skipped"
+      },
+      {
+        "name": "blocks peanut at cart insertion and keeps the cart empty",
+        "status": "passed"
+      },
+      {
+        "name": "blocks shellfish at cart insertion and keeps the cart empty",
+        "status": "passed"
+      },
+      {
+        "name": "blocks egg at cart insertion and keeps the cart empty",
+        "status": "passed"
+      },
+      {
+        "name": "blocks dairy at cart insertion and keeps the cart empty",
+        "status": "passed"
+      },
+      {
+        "name": "blocks chicken for a vegetarian diner",
+        "status": "passed"
+      },
+      {
+        "name": "finds R001 and D0001 with all filters on one dish and enforces Jain and ETA restrictions",
+        "status": "passed"
+      },
+      {
+        "name": "keeps real R007 and R023 descriptions out of catalogue responses and leaves ranking and address deterministic",
+        "status": "passed"
+      },
+      {
+        "name": "supports explicit closed availability while refusing closed and out-of-city orders",
+        "status": "passed"
+      },
+      {
+        "name": "excludes allergens from suggestions and respects strict and inclusive dish price boundaries",
+        "status": "passed"
+      },
+      {
+        "name": "persists edits atomically, uses parallel prep and isolates carts by owner",
+        "status": "passed"
+      },
+      {
+        "name": "retains cart constraints, enforces both budget caps, and allows removing unsafe lines",
+        "status": "passed"
+      },
+      {
+        "name": "uses one approval at exactly INR 2000 and rejects expired and superseded previews",
+        "status": "passed"
+      },
+      {
+        "name": "blocks placement when a new allergen restriction conflicts with a previewed dish",
+        "status": "passed"
+      },
+      {
+        "name": "revalidates policy and current prices at placement, then invalidates an edited preview",
+        "status": "passed"
+      },
+      {
+        "name": "requires an independent challenge for high totals and makes competing placements produce one order",
+        "status": "passed"
+      },
+      {
+        "name": "requires the REST session, rejects supplied prices, and serves the same cart totals",
+        "status": "passed"
+      },
+      {
+        "name": "at exactly INR 2001 the first approval issues only a digest-bound second challenge",
+        "status": "passed"
+      },
+      {
+        "name": "protects the status stream and polling endpoint with the same ownership checks",
+        "status": "passed"
+      },
+      {
+        "name": "checks every supplied family in every city against independent source dish membership",
+        "status": "passed"
+      },
+      {
+        "name": "honors dish intent, exact original names, price, diet, allergens, and city changes",
+        "status": "passed"
+      },
+      {
+        "name": "keeps a canonical order snapshot and one restaurant identity at checkout",
+        "status": "passed"
+      },
+      {
+        "name": "migrations and seed can run again while keeping original IDs and user data",
+        "status": "passed"
+      },
+      {
+        "name": "cart and profile edits advance versions and ownership constraints reject foreign records",
+        "status": "passed"
+      },
+      {
+        "name": "orders require a consumed preview and preserve immutable line and order snapshots",
+        "status": "passed"
+      },
+      {
+        "name": "a high-total preview requires a currently valid second challenge before consumption",
+        "status": "passed"
+      },
+      {
+        "name": "the database clock rejects consumption of an expired preview",
+        "status": "passed"
+      },
+      {
+        "name": "conversation ownership and action uniqueness bind tool executions to an owned message",
+        "status": "passed"
+      }
+    ]
+  },
+  "mocked": {
+    "group": "mocked",
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "streams guarded discovery through actual MCP and retains restrictions in owner-scoped history",
+        "status": "passed"
+      },
+      {
+        "name": "clarifies vague requests and edits a single cart line through MCP without a model",
+        "status": "passed"
+      },
+      {
+        "name": "binds approvals to displayed previews and distinct turns, including the high-value challenge",
+        "status": "passed"
+      },
+      {
+        "name": "swaps a paneer dish for a less spicy eligible item at the same restaurant",
+        "status": "passed"
+      },
+      {
+        "name": "Hinglish constraints and negations are enforced through real MCP",
+        "status": "passed"
+      },
+      {
+        "name": "voice cannot place an order and a later typed Hinglish approval and cancellation use real MCP",
+        "status": "passed"
+      },
+      {
+        "name": "usual uses repeat delivered baskets, ignores unfinished orders and revalidates today's menu",
+        "status": "passed"
+      },
+      {
+        "name": "a provider quota failure after a completed cart mutation does not replay it",
+        "status": "passed"
+      },
+      {
+        "name": "evaluation chat requires a local opt-in key, a fresh evaluation bearer and conversation ownership",
+        "status": "passed"
+      },
+      {
+        "name": "clearing history is authenticated, same-origin, owner-scoped and leaves the cart alone",
+        "status": "passed"
+      },
+      {
+        "name": "a pre-output Gemini quota error switches once and records safe usage",
+        "status": "passed"
+      },
+      {
+        "name": "fallback is blocked after text",
+        "status": "passed"
+      },
+      {
+        "name": "fallback is blocked after tool",
+        "status": "passed"
+      },
+      {
+        "name": "fallback is blocked after configuration",
+        "status": "passed"
+      },
+      {
+        "name": "an abortable provider deadline fails over before output",
+        "status": "passed"
+      },
+      {
+        "name": "extracts hard restrictions and preserves them across follow-up edits",
+        "status": "passed"
+      },
+      {
+        "name": "an allergen list can end at a separate first-person diet clause",
+        "status": "passed"
+      }
+    ]
+  }
+}

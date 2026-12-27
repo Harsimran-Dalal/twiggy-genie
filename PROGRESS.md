@@ -1,5 +1,13 @@
 # Twiggy Genie progress
 
+## Phase 11.5 | Agent accuracy
+
+Every baseline failure included a rejected city argument. Genie now derives city from the authenticated profile and honors an explicitly requested city through the same shared city policy. Common meal and group requests run through scoped MCP search. Multi-item pricing uses integer paise across the requested quantity. Quantity edits, named restrictions and approval transitions remain separate.
+
+The targeted rerun recovered four of nine failures. The full run completed all 40 and passed 34 (85%), up from 31 (77.5%). CITY_MISMATCH results dropped from 28 to zero. Mean chat latency changed from 2,407 ms to 1,015 ms and p95 from 3,971 ms to 2,987 ms. No safety violations were observed. The six remaining failures keep the original scoring and reflect unavailable catalogue dishes or budget limits. [Failure analysis](reports/evaluation-failure-analysis.md) and [measured comparison](reports/evaluation-before-after.md)
+
+Lint, strict type checking, the production build and all 12 Chromium tests passed. The standard Vitest suite passed 100 tests with three environment-gated skips. The dedicated native run passed the checkout concurrency test, and the real MCP smoke passed all eight tools and the ownership and guardrail checks.
+
 ## Phase 11 | Deployment readiness
 
 Vercel deployment instructions, server environment guidance, production migration and seed steps, GitHub Actions CI and the deployment verifier are in place. On Vercel, the runtime requires pooled Neon hostnames and forces full TLS verification for Neon connections. Vercel MCP found no matching Twiggy Genie project in the connected account.

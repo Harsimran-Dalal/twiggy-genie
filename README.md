@@ -32,7 +32,7 @@ Genie accepts common Hinglish requests and editable browser dictation. It learns
 
 ## Evaluation
 
-The corrected live run completed all 40 original intents and passed 31 (77.5%). Thirty-three used live Gemini and seven completed through deterministic Genie paths. The run observed no diet, allergen, budget, or unauthorized-order violations. [Evaluation report](EVAL_REPORT.md)
+The Phase 11.5 live run completed all 40 original intents and passed 34 (85%), up from 31 (77.5%). It recorded zero diet, allergen, budget, or unauthorized-order violations. The six unmet cases and their catalogue or budget limits are documented in the reports. [Evaluation report](EVAL_REPORT.md) and [before-and-after comparison](reports/evaluation-before-after.md)
 
 Run `npm.cmd run eval` to validate and inventory the original dataset without using a model. Run `npm.cmd run eval:guardrails` for the separate guardrail and mocked-provider suites. The native concurrency regression uses a fresh empty database when `TWIGGY_DISPOSABLE_CHECKOUT_DB` points at one.
 

@@ -53,6 +53,7 @@ const restaurant = z.strictObject({
 export const restaurantSearchOutput = z.strictObject({
   currency,
   ...page,
+  minimum_over_default_total_inr: amount.optional(),
   restaurants: z.array(
     restaurant.extend({
       matching_dishes: z.array(dish),

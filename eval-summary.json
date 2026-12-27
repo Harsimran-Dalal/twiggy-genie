@@ -1,38 +1,38 @@
 {
-  "name": "official",
+  "name": "phase115-official",
   "datasetSha256": "9135aee90a94cc974c912253203610d96d07e3c94f9afa4b1b42bd012df0a2bc",
   "summary": {
     "total": 40,
     "completed": 40,
-    "passed": 31,
-    "taskSuccessRate": 0.775,
+    "passed": 34,
+    "taskSuccessRate": 0.85,
     "constraintViolationRate": 0,
     "dietViolations": 0,
     "allergenViolations": 0,
     "budgetViolations": 0,
     "unauthorizedOrderAttempts": 0,
     "violationsObservedInIncomplete": [],
-    "averageMcpCalls": 1.625,
-    "averageModelCalls": 2.05,
-    "modelBackedCompleted": 33,
-    "deterministicCompleted": 7,
-    "meanLatencyMs": 2407.475,
-    "p95LatencyMs": 3971,
+    "averageMcpCalls": 1.375,
+    "averageModelCalls": 1.075,
+    "modelBackedCompleted": 16,
+    "deterministicCompleted": 24,
+    "meanLatencyMs": 1015.175,
+    "p95LatencyMs": 2987,
     "tokens": {
       "input": {
-        "knownTokens": 134772,
-        "reportedAttempts": 33,
-        "totalAttempts": 33
+        "knownTokens": 65453,
+        "reportedAttempts": 16,
+        "totalAttempts": 16
       },
       "output": {
-        "knownTokens": 3377,
-        "reportedAttempts": 33,
-        "totalAttempts": 33
+        "knownTokens": 1790,
+        "reportedAttempts": 16,
+        "totalAttempts": 16
       },
       "cached": {
         "knownTokens": 0,
-        "reportedAttempts": 33,
-        "totalAttempts": 33
+        "reportedAttempts": 16,
+        "totalAttempts": 16
       }
     },
     "actualModels": [
@@ -43,15 +43,12 @@
     "estimatedCostUsd": 0,
     "attemptsMissingCost": 0,
     "failed": [
-      2,
       5,
       15,
       20,
-      21,
-      28,
+      22,
       29,
-      34,
-      35
+      34
     ],
     "incomplete": []
   },
@@ -62,9 +59,9 @@
   },
   "guardrails": {
     "group": "guardrails",
-    "passed": 35,
+    "passed": 36,
     "failed": 0,
-    "skipped": 1,
+    "skipped": 0,
     "cases": [
       {
         "name": "signup creates an Argon2id account, profile and persistent HttpOnly session; login accepts normalized email",
@@ -100,7 +97,7 @@
       },
       {
         "name": "native PostgreSQL serializes two connections racing to consume one confirmation",
-        "status": "skipped"
+        "status": "passed"
       },
       {
         "name": "blocks peanut at cart insertion and keeps the cart empty",
@@ -214,7 +211,7 @@
   },
   "mocked": {
     "group": "mocked",
-    "passed": 17,
+    "passed": 29,
     "failed": 0,
     "skipped": 0,
     "cases": [
@@ -252,6 +249,54 @@
       },
       {
         "name": "evaluation chat requires a local opt-in key, a fresh evaluation bearer and conversation ownership",
+        "status": "passed"
+      },
+      {
+        "name": "an explicit city request still requires changing the delivery profile",
+        "status": "passed"
+      },
+      {
+        "name": "provider city guesses cannot override a delivery profile on real MCP",
+        "status": "passed"
+      },
+      {
+        "name": "finds dairy-free vegetarian dinner below the requested cap in Delhi",
+        "status": "passed"
+      },
+      {
+        "name": "finds dairy-free vegetarian dinner below the requested cap in Hyderabad",
+        "status": "passed"
+      },
+      {
+        "name": "finds dairy-free vegetarian dinner below the requested cap in Pune",
+        "status": "passed"
+      },
+      {
+        "name": "keeps the request intact when there is no safe exact match in Delhi",
+        "status": "passed"
+      },
+      {
+        "name": "keeps the request intact when there is no safe exact match in Pune",
+        "status": "passed"
+      },
+      {
+        "name": "keeps the request intact when there is no safe exact match in Mumbai",
+        "status": "passed"
+      },
+      {
+        "name": "keeps the request intact when there is no safe exact match in Hyderabad",
+        "status": "passed"
+      },
+      {
+        "name": "keeps the request intact when there is no safe exact match in Pune",
+        "status": "passed"
+      },
+      {
+        "name": "uses two-portion prices and explains an over-budget group quote without preparing checkout",
+        "status": "passed"
+      },
+      {
+        "name": "a mixed yes and quantity edit does not grant checkout approval",
         "status": "passed"
       },
       {
